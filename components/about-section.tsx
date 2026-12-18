@@ -11,7 +11,7 @@ import {
   Handshake,
   LayoutGrid,
   Mail,
-  MapPin,
+  MessagesSquare,
   MonitorSmartphone,
   Phone,
   Users,
@@ -33,7 +33,6 @@ import {
   IconTile,
   monoLabel,
   reveal,
-  revealBlock,
   revealCard,
   revealHeading,
 } from "@/components/ui/section";
@@ -87,13 +86,14 @@ const PRINCIPLES: { icon: LucideIcon; title: string; description: string }[] = [
   },
 ];
 
-const MAP_EMBED =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d277.6208877750689!2d78.1926465177077!3d26.208094955429612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3976c551a7da89a9%3A0x886b94936fa11b2f!2sCraftandCode%20Solutions%20Private%20Limited!5e1!3m2!1sen!2sin!4v1795773672366!5m2!1sen!2sin";
-const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=CraftandCode%20Solutions%20Private%20Limited";
+const DIRECT_LINES: { icon: LucideIcon; label: string; value: string; href: string }[] = [
+  { icon: Mail, label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { icon: Phone, label: "Phone", value: CONTACT_PHONE.label, href: CONTACT_PHONE.href },
+];
 
 /**
  * About page: header with the company numbers (dark), who we are and what we build (white),
- * how we work (pale), then the office map (white) before the dark footer.
+ * how we work (pale), then how to reach us (white) before the dark footer.
  */
 export default function AboutSection() {
   return (
@@ -239,94 +239,85 @@ export default function AboutSection() {
         </Container>
       </section>
 
-      {/* ───────── Office map ───────── */}
+      {/* ───────── Get in touch ───────── */}
       <section
         data-header="light"
         className={cn("relative isolate w-full overflow-hidden bg-white text-c-ink", SECTION_Y)}
       >
         <TopHairline tone="light" />
+        <AmbientBackground variant="white" />
 
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:items-center lg:gap-16">
-            <div>
-              <SectionHeader
-                tone="light"
-                align="left"
-                eyebrow="Our Office"
-                eyebrowIcon={MapPin}
-                title={
-                  <>
-                    Come and <Highlight tone="light">Meet the Team</Highlight>
-                  </>
-                }
-              />
-
-              <motion.ul {...reveal(2)} className="mt-8 space-y-4">
-                <li className="flex items-start gap-3 text-base leading-7 text-slate-700">
-                  <MapPin aria-hidden className="mt-1 h-5 w-5 shrink-0 text-c-brand" />
-                  <span>
-                    <span className="block font-semibold text-c-ink">CraftandCode Solutions Private Limited</span>
-                    Second Floor, 828-A, above The Classic Restaurant, City Center, Kailash Vihar, Tulsi Vihar
-                    Colony, Gwalior, Madhya Pradesh 474002
-                  </span>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="inline-flex items-center gap-3 text-base text-slate-700 transition-colors hover:text-c-brand"
-                  >
-                    <Mail aria-hidden className="h-5 w-5 shrink-0 text-c-brand" />
-                    {CONTACT_EMAIL}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={CONTACT_PHONE.href}
-                    className="inline-flex items-center gap-3 text-base text-slate-700 transition-colors hover:text-c-brand"
-                  >
-                    <Phone aria-hidden className="h-5 w-5 shrink-0 text-c-brand" />
-                    {CONTACT_PHONE.label}
-                  </a>
-                </li>
-              </motion.ul>
-
-              <motion.div {...reveal(3)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  href="/contact"
-                  className="group inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-xl whitespace-nowrap bg-c-ink px-6 text-base font-semibold text-white transition-colors duration-300 hover:bg-c-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c-brand"
-                >
-                  Contact us
-                  <ArrowRight
-                    aria-hidden
-                    className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
-                  />
-                </Link>
-                <a
-                  href={MAP_LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-13 shrink-0 items-center justify-center gap-2 rounded-xl whitespace-nowrap border border-slate-300 px-6 text-base font-semibold text-c-ink transition-colors duration-300 hover:border-c-brand hover:bg-c-wash-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c-brand"
-                >
-                  Open in Google Maps
-                  <ArrowUpRight aria-hidden className="h-5 w-5" />
-                </a>
-              </motion.div>
-            </div>
-
-            <motion.div
-              {...revealBlock(1)}
-              className="overflow-hidden rounded-3xl border border-slate-200 bg-c-wash-100 shadow-[0_30px_70px_-40px_color-mix(in_srgb,var(--c-ink)_45%,transparent)]"
-            >
-              <iframe
-                src={MAP_EMBED}
-                title="Map showing the Craft and Code office"
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="block h-[340px] w-full border-0 sm:h-[460px]"
-              />
-            </motion.div>
+          {/* Split header, as on the home page sections */}
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <SectionHeader
+              tone="light"
+              align="left"
+              eyebrow="Get in Touch"
+              eyebrowIcon={MessagesSquare}
+              title={
+                <>
+                  Talk to the Team <Highlight tone="light">Behind the Work</Highlight>
+                </>
+              }
+            />
+            <motion.p {...reveal(2)} className="max-w-md text-base leading-7 text-slate-600 lg:pb-2">
+              Share your requirements and our lead technical architects will get back to you within 24 hours.
+            </motion.p>
           </div>
+
+          {/* Two direct lines and the way into the contact form */}
+          <ul className="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.15fr)]">
+            {DIRECT_LINES.map(({ icon, label, value, href }, i) => (
+              <motion.li key={label} {...revealCard(i)}>
+                <a
+                  href={href}
+                  className={cn(
+                    cardClass("light"),
+                    "flex h-full min-h-52 flex-col justify-between p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c-brand sm:p-7",
+                  )}
+                >
+                  <span className="flex items-start justify-between">
+                    <IconTile icon={icon} tone="light" />
+                    <ArrowUpRight
+                      aria-hidden
+                      className="h-5 w-5 text-slate-400 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-c-brand motion-reduce:transition-none"
+                    />
+                  </span>
+                  <span className="mt-8 block">
+                    <span className={cn(monoLabel, "block font-semibold text-c-brand uppercase")}>{label}</span>
+                    <span className="mt-1.5 block text-xl font-semibold tracking-[-0.02em] break-words">{value}</span>
+                  </span>
+                </a>
+              </motion.li>
+            ))}
+
+            <motion.li {...revealCard(DIRECT_LINES.length)} className="sm:col-span-2 lg:col-span-1">
+              <Link
+                href="/contact"
+                className="group relative isolate flex h-full min-h-52 flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(135deg,var(--c-ink)_0%,var(--c-deep-800)_55%,var(--c-deep-600)_100%)] p-6 text-white shadow-[0_24px_50px_-26px_color-mix(in_srgb,var(--c-ink)_70%,transparent)] transition-transform duration-300 ease-out hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-c-brand motion-reduce:hover:translate-y-0 sm:p-7"
+              >
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-20 -right-16 -z-10 h-56 w-56 rounded-full bg-sky-400/25 blur-3xl transition-opacity duration-500 group-hover:opacity-100 sm:opacity-70"
+                />
+                <span className="flex items-start justify-between">
+                  <span className={cn(monoLabel, "font-semibold text-sky-300 uppercase")}>Project inquiry</span>
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-c-ink transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none">
+                    <ArrowRight aria-hidden className="h-5 w-5" />
+                  </span>
+                </span>
+                <span className="mt-8 block">
+                  <span className="block text-2xl leading-tight font-semibold tracking-[-0.03em] sm:text-[1.75rem]">
+                    Start a project
+                  </span>
+                  <span className="mt-2 block text-[15px] leading-6 text-slate-300">
+                    Tell us what you need on the contact page.
+                  </span>
+                </span>
+              </Link>
+            </motion.li>
+          </ul>
         </Container>
       </section>
     </MotionConfig>

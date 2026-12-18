@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, ListChecks, Mail, MapPin, MessagesSquare, Phone, type LucideIcon } from "lucide-react";
+import { Clock, ListChecks, Mail, MessagesSquare, Phone, type LucideIcon } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import ContactForm from "@/components/contact-form";
 import AmbientBackground from "@/components/ui/ambient-background";
@@ -23,7 +23,6 @@ import { cn } from "@/lib/utils";
 const CHANNELS: { icon: LucideIcon; label: string; value: string; href?: string }[] = [
   { icon: Mail, label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { icon: Phone, label: "Phone", value: CONTACT_PHONE.label, href: CONTACT_PHONE.href },
-  { icon: MapPin, label: "Location", value: "Bangalore, India. Delivery centers in the USA and India." },
   { icon: Clock, label: "Response time", value: "We reply within 24 hours" },
 ];
 

@@ -311,7 +311,22 @@
   animation: scroll-cue 2s ease-in-out infinite;
 }
 
+/* Small particles that drift up and down a little (service page heroes) */
+@keyframes particle-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-18px);
+  }
+}
+
+.animate-particle {
+  animation: particle-float var(--duration, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-particle,
   .animate-hero-rise,
   .animate-scroll-cue,
   .animate-text-shimmer,
