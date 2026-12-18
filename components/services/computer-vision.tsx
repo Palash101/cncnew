@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -246,6 +247,8 @@ function Hero() {
         aria-hidden
         className="pointer-events-none absolute top-1/2 right-[-10%] -z-10 h-[44rem] w-[44rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_40%,transparent),transparent)]"
       />
+
+      <HeroParticles seed={4} />
 
       <Container>
         <ServiceBreadcrumb current="Computer Vision" />

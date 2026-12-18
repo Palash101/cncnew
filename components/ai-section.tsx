@@ -2,12 +2,14 @@
 
 import Image from "next/image";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
-import { Bot, BrainCircuit, Zap, CircleCheck } from "lucide-react";
+import { Bot, BrainCircuit, Zap, CircleCheck, type LucideIcon } from "lucide-react";
 import { Container, revealCard } from "@/components/ui/section";
 
 interface AiCapability {
   id: string;
-  icon: React.ComponentType<{ className?: string }>;
+  /** Case-study page: /our-work/<slug> */
+  slug: string;
+  icon: LucideIcon;
   title: string;
   subtitle: string;
   imageUrl?: string;
@@ -18,6 +20,7 @@ interface AiCapability {
 export const aiCapabilities: AiCapability[] = [
   {
     id: "llm-dev",
+    slug: "custom-llm-chatbots",
     icon: Bot,
     title: "Custom LLM & Chatbots",
     subtitle: "Enterprise Models",
@@ -28,6 +31,7 @@ export const aiCapabilities: AiCapability[] = [
   },
   {
     id: "fine-tuning",
+    slug: "fine-tuning-rag",
     icon: BrainCircuit,
     title: "Fine-Tuning & RAG",
     subtitle: "Domain Intelligence",
@@ -40,9 +44,10 @@ export const aiCapabilities: AiCapability[] = [
     ],
   },
   {
-    id: "wisper-agent",
+    id: "voice-agent",
+    slug: "voice-ai-agent",
     icon: Zap,
-    title: "Wisper AI Agent",
+    title: "Voice AI Agent",
     subtitle: "Voice & Audio Translation",
     description:
       "Real-time voice changing, pitch modulation and low-latency audio translation for live video calls.",
@@ -190,10 +195,10 @@ function Highlights({ items, dark }: { items: string[]; dark?: boolean }) {
  * that alternate light / dark, matching the Expertise and Industries sections.
  */
 export default function AiSection() {
-  const [lead, tuning, wisper] = aiCapabilities;
+  const [lead, tuning, voice] = aiCapabilities;
   const LeadIcon = lead.icon;
   const TuningIcon = tuning.icon;
-  const WisperIcon = wisper.icon;
+  const VoiceIcon = voice.icon;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -269,9 +274,9 @@ export default function AiSection() {
           >
             <div className="flex items-center gap-3">
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300">
-                <WisperIcon className="h-5 w-5" />
+                <VoiceIcon className="h-5 w-5" />
               </span>
-              <h3 className="text-lg font-semibold tracking-tight">{wisper.title}</h3>
+              <h3 className="text-lg font-semibold tracking-tight">{voice.title}</h3>
               <span className="ml-auto font-mono text-xs text-slate-400">03</span>
             </div>
 
@@ -297,9 +302,9 @@ export default function AiSection() {
               <span className="shrink-0 rounded-md bg-white/10 px-2 py-0.5 font-mono text-[11px] text-slate-200">&lt;120ms</span>
             </div>
 
-            <p className="mt-4 mb-5 text-sm leading-relaxed text-slate-300">{wisper.description}</p>
+            <p className="mt-4 mb-5 text-sm leading-relaxed text-slate-300">{voice.description}</p>
             <div className="mt-auto border-t border-white/10 pt-4">
-              <Highlights items={wisper.highlights} dark />
+              <Highlights items={voice.highlights} dark />
             </div>
           </motion.article>
         </div>

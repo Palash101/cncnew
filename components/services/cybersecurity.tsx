@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -140,6 +141,8 @@ function Hero() {
         <div className="absolute -top-20 right-[8%] h-[120%] w-[38rem] bg-[conic-gradient(from_180deg_at_50%_0%,transparent_155deg,color-mix(in_srgb,var(--c-brand)_30%,transparent)_180deg,transparent_205deg)] blur-2xl" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-c-panel" />
       </div>
+
+      <HeroParticles seed={7} />
 
       <Container>
         <ServiceBreadcrumb current="Cybersecurity" />

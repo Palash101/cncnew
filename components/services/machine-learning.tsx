@@ -1,9 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Check, ChevronRight, Cpu, Network } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Check,
+  ChevronRight,
+  Cpu,
+  Network,
+} from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
-import { AI_SERVICE, RelatedServices, ServiceBreadcrumb } from "@/components/services/shared";
+import {
+  AI_SERVICE,
+  RelatedServices,
+  ServiceBreadcrumb,
+} from "@/components/services/shared";
 import { techCategories } from "@/components/tech-marks";
 import {
   Container,
@@ -21,6 +32,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -31,18 +43,30 @@ const NOISE = [6, -9, 4, -5, 10, -3, -8, 7, -2, 9, -6, 3, -10, 5, 8, -4, 2, -7];
 const POINTS = NOISE.map((n, i) => {
   const x = 34 + i * 24;
   const trend = 236 - Math.round((x - 34) * 0.24);
-  const y = x < SHIFT_X ? trend + n : trend - 46 - Math.round((x - SHIFT_X) * 0.32) + n;
+  const y =
+    x < SHIFT_X ? trend + n : trend - 46 - Math.round((x - SHIFT_X) * 0.32) + n;
   return { x, y, after: x >= SHIFT_X };
 });
 const oldAt = (x: number) => 236 - Math.round((x - 34) * 0.24);
 const newAt = (x: number) => oldAt(x) - 46 - Math.round((x - SHIFT_X) * 0.32);
 
-const PROBLEMS: { title: string; description: string; example: string; glyph: React.ReactNode }[] = [
+const PROBLEMS: {
+  title: string;
+  description: string;
+  example: string;
+  glyph: React.ReactNode;
+}[] = [
   {
     title: "Forecasting",
     description: "Predicts what comes next from what has happened so far.",
     example: "Demand and stock levels",
-    glyph: <polyline points="4,40 24,34 44,36 64,24 84,20 104,10" className="fill-none stroke-current" strokeWidth="2" />,
+    glyph: (
+      <polyline
+        points="4,40 24,34 44,36 64,24 84,20 104,10"
+        className="fill-none stroke-current"
+        strokeWidth="2"
+      />
+    ),
   },
   {
     title: "Classification",
@@ -56,7 +80,13 @@ const PROBLEMS: { title: string; description: string; example: string; glyph: Re
           [30, 12],
           [18, 36],
         ].map(([x, y]) => (
-          <circle key={`a${x}`} cx={x} cy={y} r="3.5" className="fill-current" />
+          <circle
+            key={`a${x}`}
+            cx={x}
+            cy={y}
+            r="3.5"
+            className="fill-current"
+          />
         ))}
         {[
           [80, 30],
@@ -64,9 +94,24 @@ const PROBLEMS: { title: string; description: string; example: string; glyph: Re
           [100, 34],
           [86, 40],
         ].map(([x, y]) => (
-          <circle key={`b${x}`} cx={x} cy={y} r="3.5" className="fill-none stroke-current" strokeWidth="1.5" />
+          <circle
+            key={`b${x}`}
+            cx={x}
+            cy={y}
+            r="3.5"
+            className="fill-none stroke-current"
+            strokeWidth="1.5"
+          />
         ))}
-        <line x1="56" y1="4" x2="56" y2="44" className="stroke-current" strokeDasharray="3 3" strokeWidth="1" />
+        <line
+          x1="56"
+          y1="4"
+          x2="56"
+          y2="44"
+          className="stroke-current"
+          strokeDasharray="3 3"
+          strokeWidth="1"
+        />
       </>
     ),
   },
@@ -81,7 +126,13 @@ const PROBLEMS: { title: string; description: string; example: string; glyph: Re
           className="fill-none stroke-current"
           strokeWidth="2"
         />
-        <circle cx="58" cy="8" r="5" className="fill-none stroke-current" strokeWidth="1.5" />
+        <circle
+          cx="58"
+          cy="8"
+          r="5"
+          className="fill-none stroke-current"
+          strokeWidth="1.5"
+        />
       </>
     ),
   },
@@ -98,8 +149,22 @@ const PROBLEMS: { title: string; description: string; example: string; glyph: Re
           [70, 40],
         ].map(([x, y], i) => (
           <g key={x + y}>
-            <line x1="22" y1="24" x2={x - 5} y2={y} className="stroke-current" strokeWidth="1.25" strokeOpacity={i === 1 ? 1 : 0.35} />
-            <circle cx={x} cy={y} r="4.5" className={i === 1 ? "fill-current" : "fill-none stroke-current"} strokeWidth="1.5" />
+            <line
+              x1="22"
+              y1="24"
+              x2={x - 5}
+              y2={y}
+              className="stroke-current"
+              strokeWidth="1.25"
+              strokeOpacity={i === 1 ? 1 : 0.35}
+            />
+            <circle
+              cx={x}
+              cy={y}
+              r="4.5"
+              className={i === 1 ? "fill-current" : "fill-none stroke-current"}
+              strokeWidth="1.5"
+            />
           </g>
         ))}
       </>
@@ -108,11 +173,27 @@ const PROBLEMS: { title: string; description: string; example: string; glyph: Re
 ];
 
 const LIFECYCLE = [
-  { title: "Prepare the data", description: "Collect, clean and label the data the model will learn from." },
-  { title: "Train", description: "Fit candidate models and keep the ones that generalize best." },
-  { title: "Evaluate", description: "Test against data the model has never seen, before anyone relies on it." },
-  { title: "Deploy", description: "Ship it behind an API on secure cloud infrastructure." },
-  { title: "Monitor", description: "Watch accuracy in production and catch drift early." },
+  {
+    title: "Prepare the data",
+    description: "Collect, clean and label the data the model will learn from.",
+  },
+  {
+    title: "Train",
+    description: "Fit candidate models and keep the ones that generalize best.",
+  },
+  {
+    title: "Evaluate",
+    description:
+      "Test against data the model has never seen, before anyone relies on it.",
+  },
+  {
+    title: "Deploy",
+    description: "Ship it behind an API on secure cloud infrastructure.",
+  },
+  {
+    title: "Monitor",
+    description: "Watch accuracy in production and catch drift early.",
+  },
 ];
 
 // The industries from the home page where machine learning applies most directly
@@ -121,28 +202,48 @@ const INDUSTRIES = [
     name: "Finance",
     use: "Models that support data-driven decisions, such as flagging transactions that look unusual.",
   },
-  { name: "E-Commerce", use: "Recommendations and demand forecasts that help your customer base grow." },
+  {
+    name: "E-Commerce",
+    use: "Recommendations and demand forecasts that help your customer base grow.",
+  },
   {
     name: "Electric Vehicles",
     use: "Fleet telemetry analytics and data from smart battery management systems.",
   },
-  { name: "Logistics", use: "Better visibility across the supply chain, from delivery times to stock movements." },
+  {
+    name: "Logistics",
+    use: "Better visibility across the supply chain, from delivery times to stock movements.",
+  },
   {
     name: "Healthcare",
     use: "Support for analyzing patient scans, as in our AI healthcare diagnostics portal.",
   },
-  { name: "Manufacturing", use: "Spotting problems on the plant floor early, so operations run more efficiently." },
+  {
+    name: "Manufacturing",
+    use: "Spotting problems on the plant floor early, so operations run more efficiently.",
+  },
 ];
 
 // Logos from the Technology section (Python to build, the rest to run)
 const STACK = ["Python", "Docker", "AWS", "Azure", "Google Cloud"]
-  .map((name) => techCategories.flatMap((c) => c.items).find((t) => t.name === name))
+  .map((name) =>
+    techCategories.flatMap((c) => c.items).find((t) => t.name === name),
+  )
   .filter((t) => t !== undefined);
 
 const BRING = [
-  { title: "The decision you want to improve", note: "What should be predicted, sorted or flagged?" },
-  { title: "The data you already collect", note: "Even if it is spread across systems or messy." },
-  { title: "How you measure success today", note: "So we know what better looks like." },
+  {
+    title: "The decision you want to improve",
+    note: "What should be predicted, sorted or flagged?",
+  },
+  {
+    title: "The data you already collect",
+    note: "Even if it is spread across systems or messy.",
+  },
+  {
+    title: "How you measure success today",
+    note: "So we know what better looks like.",
+  },
 ];
 
 /* ───────────────────────── Sections ───────────────────────── */
@@ -163,6 +264,8 @@ function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-c-panel" />
       </div>
 
+      <HeroParticles seed={3} />
+
       <Container>
         <ServiceBreadcrumb current="Machine Learning" />
 
@@ -175,14 +278,16 @@ function Hero() {
               {...revealHeading(2)}
               className="mt-[clamp(0.875rem,2.4svh,1.5rem)] text-[clamp(2rem,min(5vw,6.6svh),3.5rem)] leading-[1.06] font-semibold tracking-[-0.04em]"
             >
-              Machine Learning Models <Highlight>That Keep Up With Your Data</Highlight>
+              Machine Learning Models{" "}
+              <Highlight>That Keep Up With Your Data</Highlight>
             </motion.h1>
             <motion.p
               {...reveal(3)}
               className="mt-[clamp(0.875rem,2.4svh,1.5rem)] max-w-xl text-base leading-7 text-slate-300 sm:text-[17px]"
             >
-              We develop machine learning models for production use. They are built to adapt over time and keep
-              performing as your data, demand and business conditions change.
+              We develop machine learning models for production use. They are
+              built to adapt over time and keep performing as your data, demand
+              and business conditions change.
             </motion.p>
 
             <motion.div
@@ -247,20 +352,48 @@ function RetrainChart() {
       <svg viewBox="0 0 480 300" className="mt-4 w-full overflow-visible">
         <defs>
           <linearGradient id="ml-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--c-highlight)" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="var(--c-highlight)" stopOpacity="0" />
+            <stop
+              offset="0%"
+              stopColor="var(--c-highlight)"
+              stopOpacity="0.22"
+            />
+            <stop
+              offset="100%"
+              stopColor="var(--c-highlight)"
+              stopOpacity="0"
+            />
           </linearGradient>
         </defs>
 
         {/* Baseline and three faint guides */}
         {[70, 140, 210].map((y) => (
-          <line key={y} x1="20" x2="470" y1={y} y2={y} className="stroke-white/[0.06]" />
+          <line
+            key={y}
+            x1="20"
+            x2="470"
+            y1={y}
+            y2={y}
+            className="stroke-white/[0.06]"
+          />
         ))}
         <line x1="20" x2="470" y1="270" y2="270" className="stroke-white/20" />
 
         {/* The moment the data changed */}
-        <rect x={SHIFT_X} y="20" width={470 - SHIFT_X} height="250" fill="url(#ml-area)" />
-        <line x1={SHIFT_X} x2={SHIFT_X} y1="20" y2="270" className="stroke-sky-300/50" strokeDasharray="4 4" />
+        <rect
+          x={SHIFT_X}
+          y="20"
+          width={470 - SHIFT_X}
+          height="250"
+          fill="url(#ml-area)"
+        />
+        <line
+          x1={SHIFT_X}
+          x2={SHIFT_X}
+          y1="20"
+          y2="270"
+          className="stroke-sky-300/50"
+          strokeDasharray="4 4"
+        />
         <foreignObject x={SHIFT_X + 8} y="22" width="150" height="28">
           <span className="inline-flex rounded-full bg-c-highlight/15 px-2.5 py-1 text-[11px] font-medium text-sky-100">
             Data changes here
@@ -269,7 +402,13 @@ function RetrainChart() {
 
         {/* Weekly figures */}
         {POINTS.map((p) => (
-          <circle key={p.x} cx={p.x} cy={p.y} r="4" className={p.after ? "fill-sky-200" : "fill-white/45"} />
+          <circle
+            key={p.x}
+            cx={p.x}
+            cy={p.y}
+            r="4"
+            className={p.after ? "fill-sky-200" : "fill-white/45"}
+          />
         ))}
 
         {/* Old model: right before the change, drifting off after it */}
@@ -313,14 +452,18 @@ function RetrainChart() {
 /** Four kinds of problem, each with a small drawing of what the model does */
 function Problems() {
   return (
-    <section data-header="light" className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}>
+    <section
+      data-header="light"
+      className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}
+    >
       <Container>
         <SectionHeader
           tone="light"
           eyebrow="What It Is Good At"
           title={
             <>
-              Four Problems <Highlight tone="light">Machine Learning Solves Well</Highlight>
+              Four Problems{" "}
+              <Highlight tone="light">Machine Learning Solves Well</Highlight>
             </>
           }
           description="Most business uses of machine learning come down to one of these. Knowing which one you have is the first step."
@@ -328,7 +471,11 @@ function Problems() {
 
         <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
           {PROBLEMS.map((p, i) => (
-            <motion.li key={p.title} {...reveal(i)} className="group flex flex-col bg-white p-7 sm:p-8">
+            <motion.li
+              key={p.title}
+              {...reveal(i)}
+              className="group flex flex-col bg-white p-7 sm:p-8"
+            >
               <svg
                 viewBox="0 0 112 48"
                 aria-hidden
@@ -336,10 +483,21 @@ function Problems() {
               >
                 {p.glyph}
               </svg>
-              <h3 className="mt-7 text-xl font-semibold tracking-[-0.02em]">{p.title}</h3>
-              <p className="mt-2 flex-1 text-[15px] leading-7 text-slate-600">{p.description}</p>
+              <h3 className="mt-7 text-xl font-semibold tracking-[-0.02em]">
+                {p.title}
+              </h3>
+              <p className="mt-2 flex-1 text-[15px] leading-7 text-slate-600">
+                {p.description}
+              </p>
               <p className="mt-6 border-t border-slate-100 pt-4 text-sm text-slate-500">
-                <span className={cn(monoLabel, "mr-2 font-semibold text-c-brand uppercase")}>For</span>
+                <span
+                  className={cn(
+                    monoLabel,
+                    "mr-2 font-semibold text-c-brand uppercase",
+                  )}
+                >
+                  For
+                </span>
                 {p.example}
               </p>
             </motion.li>
@@ -370,13 +528,17 @@ function Lifecycle() {
             eyebrowIcon={Network}
             title={
               <>
-                A Model Is Never <Highlight tone="light">Finished on Launch Day</Highlight>
+                A Model Is Never{" "}
+                <Highlight tone="light">Finished on Launch Day</Highlight>
               </>
             }
           />
-          <motion.p {...reveal(2)} className="max-w-md text-base leading-7 text-slate-600 lg:pb-2">
-            Data changes, and a model trained on last year&apos;s data slowly gets worse. So the last stage feeds
-            back into the first.
+          <motion.p
+            {...reveal(2)}
+            className="max-w-md text-base leading-7 text-slate-600 lg:pb-2"
+          >
+            Data changes, and a model trained on last year&apos;s data slowly
+            gets worse. So the last stage feeds back into the first.
           </motion.p>
         </div>
 
@@ -385,9 +547,15 @@ function Lifecycle() {
             {LIFECYCLE.map((stage, i) => (
               <li key={stage.title} className="relative flex md:block">
                 <div className="flex-1 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_12px_30px_-22px_color-mix(in_srgb,var(--c-ink)_35%,transparent)]">
-                  <span className="font-mono text-xs font-semibold text-c-brand">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-base font-semibold tracking-[-0.015em]">{stage.title}</h3>
-                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{stage.description}</p>
+                  <span className="font-mono text-xs font-semibold text-c-brand">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold tracking-[-0.015em]">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">
+                    {stage.description}
+                  </p>
                 </div>
                 {i < LIFECYCLE.length - 1 && (
                   <ChevronRight
@@ -401,7 +569,11 @@ function Lifecycle() {
 
           {/* The loop back: from Monitor to Prepare the data */}
           <div className="relative mt-4 hidden h-14 md:block" aria-hidden>
-            <svg viewBox="0 0 1000 56" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+            <svg
+              viewBox="0 0 1000 56"
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+            >
               <path
                 d="M900 0 V28 Q900 48 880 48 H120 Q100 48 100 28 V6"
                 fill="none"
@@ -426,7 +598,9 @@ function Lifecycle() {
           {...reveal(2)}
           className="mt-16 flex flex-col gap-5 border-t border-c-ink/10 pt-8 sm:mt-20 md:flex-row md:items-center md:justify-between"
         >
-          <p className={cn(monoLabel, "text-slate-500 uppercase")}>Built with Python, run in the cloud</p>
+          <p className={cn(monoLabel, "text-slate-500 uppercase")}>
+            Built with Python, run in the cloud
+          </p>
           <ul className="flex flex-wrap items-center gap-3">
             {STACK.map((tech) => (
               <li
@@ -434,7 +608,13 @@ function Lifecycle() {
                 className="inline-flex items-center gap-2.5 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-sm font-medium shadow-[0_6px_16px_-10px_color-mix(in_srgb,var(--c-ink)_45%,transparent)]"
               >
                 <span className="inline-flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-white p-1">
-                  <Image src={tech.image} alt="" width={24} height={24} className="h-full w-full object-contain" />
+                  <Image
+                    src={tech.image}
+                    alt=""
+                    width={24}
+                    height={24}
+                    className="h-full w-full object-contain"
+                  />
                 </span>
                 {tech.name}
               </li>
@@ -463,7 +643,10 @@ function Industries() {
             <motion.div {...reveal(0)}>
               <Eyebrow>Where It Applies</Eyebrow>
             </motion.div>
-            <motion.h2 {...revealHeading(1)} className={cn(headingClass("dark"), "mt-6")}>
+            <motion.h2
+              {...revealHeading(1)}
+              className={cn(headingClass("dark"), "mt-6")}
+            >
               Machine Learning <Highlight>Across Industries</Highlight>
             </motion.h2>
           </div>
@@ -476,10 +659,14 @@ function Industries() {
                 className="grid gap-2 border-b border-white/15 py-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8"
               >
                 <h3 className="flex items-baseline gap-3 text-xl font-semibold tracking-[-0.02em]">
-                  <span className="font-mono text-xs text-sky-300/70">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-sky-300/70">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   {item.name}
                 </h3>
-                <p className="text-[15px] leading-7 text-slate-300">{item.use}</p>
+                <p className="text-[15px] leading-7 text-slate-300">
+                  {item.use}
+                </p>
               </motion.li>
             ))}
           </ul>
@@ -494,7 +681,10 @@ function FirstCall() {
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <section data-header="light" className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}>
+    <section
+      data-header="light"
+      className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}
+    >
       <Container>
         <div className="grid gap-12 rounded-[2rem] bg-c-wash-50 p-7 sm:p-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:p-16">
           <div>
@@ -504,11 +694,15 @@ function FirstCall() {
               eyebrow="Getting Started"
               title={
                 <>
-                  Bring These Three Things to <Highlight tone="light">the First Call</Highlight>
+                  Bring These Three Things to{" "}
+                  <Highlight tone="light">the First Call</Highlight>
                 </>
               }
             />
-            <motion.div {...reveal(3)} className="mt-9 flex flex-col items-start gap-3">
+            <motion.div
+              {...reveal(3)}
+              className="mt-9 flex flex-col items-start gap-3"
+            >
               <button
                 type="button"
                 onClick={() => openQuoteModal(AI_SERVICE)}
@@ -520,7 +714,9 @@ function FirstCall() {
                   className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
                 />
               </button>
-              <p className="text-sm text-slate-500">We reply within 24 hours.</p>
+              <p className="text-sm text-slate-500">
+                We reply within 24 hours.
+              </p>
             </motion.div>
           </div>
 
@@ -535,8 +731,12 @@ function FirstCall() {
                   <Check aria-hidden className="h-4 w-4" strokeWidth={2.5} />
                 </span>
                 <div>
-                  <p className="text-lg font-semibold tracking-[-0.015em]">{item.title}</p>
-                  <p className="mt-1 text-[15px] leading-6 text-slate-600">{item.note}</p>
+                  <p className="text-lg font-semibold tracking-[-0.015em]">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-[15px] leading-6 text-slate-600">
+                    {item.note}
+                  </p>
                 </div>
               </motion.li>
             ))}

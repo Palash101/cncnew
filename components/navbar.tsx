@@ -34,7 +34,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "motion/react";
-import { Mark, TECH_ORDER, techCategories } from "@/components/tech-marks";
+import { Mark } from "@/components/tech-marks"; // TECH_ORDER, techCategories: used by the commented-out Technology submenu
 import { cn } from "@/lib/utils";
 import { useQuoteModal } from "@/context/quote-modal-context";
 
@@ -67,6 +67,7 @@ type NavLink = {
   allLabel?: string;
 };
 
+/* Technology submenu, switched off (see the Technology entry in NAV_LINKS).
 const slug = (name: string) =>
   name
     .toLowerCase()
@@ -90,6 +91,7 @@ const TECH_SECTIONS: NavSection[] = TECH_ORDER.flatMap((id) => {
     },
   ];
 });
+*/
 
 // Each link opens its own page. To give another link a popup, add `sections` to it.
 const NAV_LINKS: NavLink[] = [
@@ -168,9 +170,10 @@ const NAV_LINKS: NavLink[] = [
   {
     href: "/technology",
     label: "Technology",
-    allLabel: "View the full stack",
-    note: "The tools we use every day to build and run enterprise software.",
-    sections: TECH_SECTIONS,
+    // Submenu switched off: every technology is now on the single /technology page.
+    // allLabel: "View the full stack",
+    // note: "The tools we use every day to build and run enterprise software.",
+    // sections: TECH_SECTIONS,
   },
   {
     href: "/our-work",
@@ -194,8 +197,8 @@ const NAV_LINKS: NavLink[] = [
             icon: BrainCircuit,
           },
           {
-            href: "/our-work/wisper-ai-agent",
-            label: "Wisper AI Agent",
+            href: "/our-work/voice-ai-agent",
+            label: "Voice AI Agent",
             description: "Real-time voice and audio translation",
             icon: Zap,
           },

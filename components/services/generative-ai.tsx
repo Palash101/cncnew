@@ -19,7 +19,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
-import { AI_SERVICE, RelatedServices, ServiceBreadcrumb } from "@/components/services/shared";
+import {
+  AI_SERVICE,
+  RelatedServices,
+  ServiceBreadcrumb,
+} from "@/components/services/shared";
 import {
   Container,
   EASE,
@@ -35,6 +39,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -59,7 +64,11 @@ const BUILDS: {
     icon: MessageSquareText,
     description:
       "Conversational assistants trained and deployed on your own data, for your customers or your staff. They keep track of the conversation, so people do not have to repeat themselves.",
-    points: ["Custom ChatGPT-style chatbots", "Multi-turn context and memory", "Full data sovereignty"],
+    points: [
+      "Custom ChatGPT-style chatbots",
+      "Multi-turn context and memory",
+      "Full data sovereignty",
+    ],
     feature: true,
   },
   {
@@ -80,7 +89,7 @@ const BUILDS: {
     title: "Real-time voice",
     icon: AudioLines,
     description:
-      "Our Wisper agent changes voices, modulates pitch and translates speech during live video calls, with low-latency audio.",
+      "Our voice AI agent changes voices, modulates pitch and translates speech during live video calls, with low-latency audio.",
     points: ["Live video call translation", "Sub-120ms latency audio stream"],
     feature: true,
   },
@@ -96,17 +105,20 @@ const PIPELINE = [
   {
     tag: "Retrieve",
     title: "The question is matched",
-    description: "When someone asks something, vector search finds the passages closest in meaning.",
+    description:
+      "When someone asks something, vector search finds the passages closest in meaning.",
   },
   {
     tag: "Generate",
     title: "The model writes the answer",
-    description: "A private model answers using those passages, which keeps it on topic and reduces hallucinations.",
+    description:
+      "A private model answers using those passages, which keeps it on topic and reduces hallucinations.",
   },
   {
     tag: "Check",
     title: "People can verify it",
-    description: "The answer points back to the passages it used, so anyone can see where it came from.",
+    description:
+      "The answer points back to the passages it used, so anyone can see where it came from.",
   },
 ];
 
@@ -120,7 +132,8 @@ const PROMISES: { title: string; description: string; icon: LucideIcon }[] = [
   {
     icon: Quote,
     title: "Answers you can trace",
-    description: "Grounding with vector search means fewer hallucinations and answers that point to their source.",
+    description:
+      "Grounding with vector search means fewer hallucinations and answers that point to their source.",
   },
   {
     icon: Wrench,
@@ -172,8 +185,13 @@ function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-c-panel" />
       </div>
 
+      <HeroParticles seed={1} quiet="center" />
+
       <Container>
-        <ServiceBreadcrumb current="Generative AI" className="flex justify-center" />
+        <ServiceBreadcrumb
+          current="Generative AI"
+          className="flex justify-center"
+        />
 
         <div className="mx-auto mt-[clamp(1rem,3svh,2rem)] flex max-w-4xl flex-col items-center text-center">
           <motion.div {...reveal(1)}>
@@ -183,14 +201,16 @@ function Hero() {
             {...revealHeading(2)}
             className="mt-[clamp(0.875rem,2.4svh,1.5rem)] text-[clamp(2rem,min(5.2vw,6.6svh),3.6rem)] leading-[1.06] font-semibold tracking-[-0.04em]"
           >
-            Answers From <Highlight>Your Own Knowledge</Highlight>, Not the Open Internet
+            Answers From <Highlight>Your Own Knowledge</Highlight>, Not the Open
+            Internet
           </motion.h1>
           <motion.p
             {...reveal(3)}
             className="mt-[clamp(0.875rem,2.4svh,1.5rem)] max-w-2xl text-base leading-7 text-slate-300 sm:text-[17px]"
           >
-            We build generative AI into the tools your teams use every day: internal knowledge systems, customer
-            conversations and operational software, with the controls and governance enterprises expect.
+            We build generative AI into the tools your teams use every day:
+            internal knowledge systems, customer conversations and operational
+            software, with the controls and governance enterprises expect.
           </motion.p>
 
           <motion.div
@@ -257,7 +277,11 @@ function KnowledgeFlow() {
       </ul>
 
       {/* Joins: five curves into one (desktop), one line down (phones) */}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="hidden w-28 shrink-0 md:block lg:w-36">
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="hidden w-28 shrink-0 md:block lg:w-36"
+      >
         {[10, 30, 50, 70, 90].map((y, i) => (
           <motion.path
             key={y}
@@ -279,12 +303,18 @@ function KnowledgeFlow() {
             <Sparkles className="h-5 w-5" strokeWidth={1.6} />
           </span>
           <span className="mt-3 text-base font-semibold">Private model</span>
-          <span className="mt-1 font-mono text-[11px] text-sky-200/70">LLaMA 3 · DeepSeek</span>
+          <span className="mt-1 font-mono text-[11px] text-sky-200/70">
+            LLaMA 3 · DeepSeek
+          </span>
         </div>
       </div>
 
       {/* Join to the answer */}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="hidden w-16 shrink-0 md:block lg:w-24">
+      <svg
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="hidden w-16 shrink-0 md:block lg:w-24"
+      >
         <motion.path
           {...draw(6)}
           d="M0 50 H100"
@@ -299,7 +329,9 @@ function KnowledgeFlow() {
       {/* The answer */}
       <div className="flex items-center">
         <div className="w-56 rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md">
-          <span className={cn(monoLabel, "text-sky-300 uppercase")}>Answer</span>
+          <span className={cn(monoLabel, "text-sky-300 uppercase")}>
+            Answer
+          </span>
           <span className="mt-3 block space-y-2">
             <span className="block h-1.5 w-full rounded-full bg-white/25" />
             <span className="block h-1.5 w-[86%] rounded-full bg-white/25" />
@@ -325,7 +357,10 @@ function KnowledgeFlow() {
 /** Bento: two wide tiles (one dark) and two narrow ones, staggered across two rows */
 function Builds() {
   return (
-    <section data-header="light" className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}>
+    <section
+      data-header="light"
+      className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}
+    >
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <SectionHeader
@@ -334,11 +369,15 @@ function Builds() {
             eyebrow="What We Build"
             title={
               <>
-                Generative AI, <Highlight tone="light">Built for Your Business</Highlight>
+                Generative AI,{" "}
+                <Highlight tone="light">Built for Your Business</Highlight>
               </>
             }
           />
-          <motion.p {...reveal(2)} className="max-w-md text-base leading-7 text-slate-600 lg:pb-2">
+          <motion.p
+            {...reveal(2)}
+            className="max-w-md text-base leading-7 text-slate-600 lg:pb-2"
+          >
             Four kinds of work we take on, often combined in one project.
           </motion.p>
         </div>
@@ -363,7 +402,9 @@ function Builds() {
                   <span
                     className={cn(
                       "inline-flex h-12 w-12 items-center justify-center rounded-2xl",
-                      dark ? "bg-c-highlight/15 text-c-highlight" : "bg-white text-c-brand shadow-sm",
+                      dark
+                        ? "bg-c-highlight/15 text-c-highlight"
+                        : "bg-white text-c-brand shadow-sm",
                     )}
                   >
                     <Icon aria-hidden className="h-6 w-6" strokeWidth={1.75} />
@@ -392,7 +433,9 @@ function Builds() {
                       key={point}
                       className={cn(
                         "rounded-full px-3 py-1.5 text-[13px] font-medium",
-                        dark ? "bg-white/10 text-sky-100" : "bg-white text-c-ink ring-1 ring-slate-200",
+                        dark
+                          ? "bg-white/10 text-sky-100"
+                          : "bg-white text-c-ink ring-1 ring-slate-200",
                       )}
                     >
                       {point}
@@ -425,7 +468,8 @@ function Pipeline() {
           eyebrow="How It Answers"
           title={
             <>
-              From a Question to an <Highlight tone="light">Answer You Can Check</Highlight>
+              From a Question to an{" "}
+              <Highlight tone="light">Answer You Can Check</Highlight>
             </>
           }
           description="This is retrieval-augmented generation (RAG), the approach behind most of what we build."
@@ -443,10 +487,16 @@ function Pipeline() {
                 <span className="rounded-md bg-c-ink px-2 py-1 font-mono text-[11px] font-semibold tracking-wide text-c-highlight uppercase">
                   {step.tag}
                 </span>
-                <span className="font-mono text-sm text-slate-400">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm text-slate-400">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               </div>
-              <h3 className="mt-6 text-lg leading-snug font-semibold tracking-[-0.02em]">{step.title}</h3>
-              <p className="mt-2 text-[15px] leading-7 text-slate-600">{step.description}</p>
+              <h3 className="mt-6 text-lg leading-snug font-semibold tracking-[-0.02em]">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-7 text-slate-600">
+                {step.description}
+              </p>
             </motion.li>
           ))}
         </ol>
@@ -476,7 +526,8 @@ function Promises() {
           {...revealHeading(0)}
           className="max-w-3xl text-[2rem] leading-[1.1] font-semibold tracking-[-0.035em] sm:text-5xl"
         >
-          Three Things That <Highlight>Do Not Change</Highlight> From Project to Project
+          Three Things That <Highlight>Do Not Change</Highlight> From Project to
+          Project
         </motion.h2>
 
         <ul className="mt-14 grid border-t border-white/15 sm:mt-16 md:grid-cols-3">
@@ -490,9 +541,17 @@ function Promises() {
                 i < PROMISES.length - 1 && "md:pr-8",
               )}
             >
-              <Icon aria-hidden className="h-7 w-7 text-c-highlight" strokeWidth={1.5} />
-              <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">{title}</h3>
-              <p className="mt-3 text-[15px] leading-7 text-slate-300">{description}</p>
+              <Icon
+                aria-hidden
+                className="h-7 w-7 text-c-highlight"
+                strokeWidth={1.5}
+              />
+              <h3 className="mt-6 text-xl font-semibold tracking-[-0.02em]">
+                {title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-7 text-slate-300">
+                {description}
+              </p>
             </motion.li>
           ))}
         </ul>
@@ -504,7 +563,10 @@ function Promises() {
 /** Questions in one centred column, with the contact prompt underneath */
 function Questions() {
   return (
-    <section data-header="light" className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}>
+    <section
+      data-header="light"
+      className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}
+    >
       <Container>
         <SectionHeader
           tone="light"
@@ -516,7 +578,10 @@ function Questions() {
           }
         />
 
-        <motion.div {...reveal(1)} className="mx-auto mt-12 max-w-3xl space-y-3 sm:mt-14">
+        <motion.div
+          {...reveal(1)}
+          className="mx-auto mt-12 max-w-3xl space-y-3 sm:mt-14"
+        >
           {FAQS.map((item) => (
             <details
               key={item.q}
@@ -529,14 +594,22 @@ function Questions() {
                   className="relative h-3.5 w-3.5 shrink-0 before:absolute before:top-1/2 before:left-0 before:h-0.5 before:w-full before:-translate-y-1/2 before:rounded-full before:bg-c-brand after:absolute after:top-0 after:left-1/2 after:h-full after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-c-brand after:transition-transform after:duration-300 group-open:after:scale-y-0"
                 />
               </summary>
-              <p className="px-6 pb-6 text-base leading-7 text-slate-600">{item.a}</p>
+              <p className="px-6 pb-6 text-base leading-7 text-slate-600">
+                {item.a}
+              </p>
             </details>
           ))}
         </motion.div>
 
-        <motion.p {...reveal(2)} className="mt-10 text-center text-base text-slate-600">
+        <motion.p
+          {...reveal(2)}
+          className="mt-10 text-center text-base text-slate-600"
+        >
           Have a question that is not here?{" "}
-          <Link href="/contact" className="font-semibold text-c-brand hover:underline">
+          <Link
+            href="/contact"
+            className="font-semibold text-c-brand hover:underline"
+          >
             Ask us directly
           </Link>
           . We reply within 24 hours.

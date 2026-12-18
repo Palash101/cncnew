@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -159,6 +160,8 @@ function Hero() {
         <div className="absolute -bottom-[45%] left-1/2 h-[70%] w-[130%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_50%,transparent),transparent)]" />
         <div className="absolute -bottom-[38%] left-1/2 h-[50%] w-[70%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_18%,transparent),transparent)]" />
       </div>
+
+      <HeroParticles seed={5} />
 
       <Container>
         <ServiceBreadcrumb current="Cloud" />
@@ -600,7 +603,7 @@ function Results() {
 
         <motion.div {...reveal(2)} className="mt-8">
           <Link
-            href="/#work"
+            href="/our-work"
             className="group inline-flex items-center gap-2 text-base font-semibold text-sky-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             See more of our work

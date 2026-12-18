@@ -6,20 +6,25 @@ import { Mail, Phone, MapPin, Sparkles, Send } from "lucide-react";
 import { motion } from "motion/react";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
-import { Container, Highlight, TopHairline, reveal } from "@/components/ui/section";
+import {
+  Container,
+  Highlight,
+  TopHairline,
+  reveal,
+} from "@/components/ui/section";
 
 const SOLUTION_LINKS = [
-  { href: "/#work", label: "Custom LLM & Chatbots" },
-  { href: "/#work", label: "Wisper Real-Time Voice Agent" },
+  { href: "/our-work/custom-llm-chatbots", label: "Custom LLM & Chatbots" },
+  { href: "/our-work/voice-ai-agent", label: "Real-Time Voice AI Agent" },
   { href: "/#services", label: "Odoo 18 ERP & CRM Suite" },
   { href: "/#services", label: "ERPNext & Frappe Doctypes" },
   { href: "/#industries", label: "EV & Telemetry Infrastructure" },
 ];
 
 const COMPANY_LINKS = [
-  { href: "/#services", label: "Our Technical Expertise" },
+  { href: "/services", label: "Our Technical Expertise" },
   { href: "/#industries", label: "Industries We Serve" },
-  { href: "/#work", label: "Our Portfolio" },
+  { href: "/our-work", label: "Our Portfolio" },
   { href: "/#agile", label: "Our Agile Process" },
   { href: "#", label: "Careers" },
 ];
@@ -48,22 +53,32 @@ const SOCIALS = [
 ];
 
 const CONTACTS = [
-  { icon: Mail, label: "discuss@craftandcode.in", href: "mailto:discuss@craftandcode.in" },
+  {
+    icon: Mail,
+    label: "discuss@craftandcode.in",
+    href: "mailto:discuss@craftandcode.in",
+  },
   { icon: Phone, label: "+91-72249 01787", href: "tel:+917224901787" },
   { icon: MapPin, label: "Global Delivery Centers in USA & India" },
 ];
 
 // One set of text styles for every footer column
-const columnTitle = "mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-sky-200";
+const columnTitle =
+  "mb-4 text-[11px] font-bold uppercase tracking-[0.2em] text-sky-200";
 const bodyText = "text-sm leading-6 text-slate-400";
-const linkClass = "text-sm leading-6 text-slate-400 transition-colors hover:text-white";
-const contactRow = "inline-flex items-center gap-2.5 text-sm leading-6 text-slate-300 transition-colors";
+const linkClass =
+  "text-sm leading-6 text-slate-400 transition-colors hover:text-white";
+const contactRow =
+  "inline-flex items-center gap-2.5 text-sm leading-6 text-slate-300 transition-colors";
 
 export default function Footer() {
   const { openQuoteModal } = useQuoteModal();
 
   return (
-    <footer data-header="dark" className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-ink)_0%,var(--c-panel)_45%,var(--color-slate-950)_100%)] text-slate-300">
+    <footer
+      data-header="dark"
+      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-ink)_0%,var(--c-panel)_45%,var(--color-slate-950)_100%)] text-slate-300"
+    >
       {/* No dividing line after a section that blends into the footer (the technology stack) */}
       <div className="[main:has([data-blend-footer])+footer_&]:hidden">
         <TopHairline />
@@ -88,11 +103,12 @@ export default function Footer() {
                 Ready to Start Your Next Project?
               </p>
               <h3 className="mt-3 text-2xl leading-tight font-semibold tracking-[-0.03em] text-white sm:text-3xl">
-                Let&apos;s Build Something <Highlight>Extraordinary Together</Highlight>
+                Let&apos;s Build Something{" "}
+                <Highlight>Extraordinary Together</Highlight>
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
-                Work with our engineers to launch custom AI models, enterprise ERP platforms and high-performance
-                web applications.
+                Work with our engineers to launch custom AI models, enterprise
+                ERP platforms and high-performance web applications.
               </p>
             </div>
 
@@ -144,8 +160,9 @@ export default function Footer() {
             </Link>
 
             <p className={cn(bodyText, "mt-5 max-w-sm")}>
-              A digital engineering firm specializing in AI, custom Odoo and ERPNext integrations, and
-              high-performance full-stack platforms for enterprises worldwide.
+              A digital engineering firm specializing in AI, custom Odoo and
+              ERPNext integrations, and high-performance full-stack platforms
+              for enterprises worldwide.
             </p>
 
             <div className="mt-6 flex items-center gap-2.5">
@@ -158,7 +175,11 @@ export default function Footer() {
                   aria-label={s.label}
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-400 transition-colors hover:border-white hover:bg-white hover:text-c-ink"
                 >
-                  <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden>
+                  <svg
+                    className="h-4 w-4 fill-current"
+                    viewBox="0 0 24 24"
+                    aria-hidden
+                  >
                     <path d={s.path} />
                   </svg>
                 </a>
@@ -201,7 +222,10 @@ export default function Footer() {
               {CONTACTS.map(({ icon: Icon, label, href }) => (
                 <li key={label}>
                   {href ? (
-                    <a href={href} className={cn(contactRow, "hover:text-white")}>
+                    <a
+                      href={href}
+                      className={cn(contactRow, "hover:text-white")}
+                    >
                       <Icon className="h-4 w-4 shrink-0 text-sky-400" />
                       {label}
                     </a>
@@ -221,12 +245,21 @@ export default function Footer() {
       {/* ───────── Bottom bar ───────── */}
       <Container className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-slate-500 sm:flex-row">
         <p>© {new Date().getFullYear()} Craft & Code. All rights reserved.</p>
-        <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          {["Privacy Policy", "Terms of Service", "Security Governance"].map((label) => (
-            <Link key={label} href="#" className="transition-colors hover:text-white">
-              {label}
-            </Link>
-          ))}
+        <nav
+          aria-label="Legal"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+        >
+          {["Privacy Policy", "Terms of Service", "Security Governance"].map(
+            (label) => (
+              <Link
+                key={label}
+                href="#"
+                className="transition-colors hover:text-white"
+              >
+                {label}
+              </Link>
+            ),
+          )}
         </nav>
       </Container>
     </footer>

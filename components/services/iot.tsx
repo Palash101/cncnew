@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -182,6 +183,8 @@ function Hero() {
         <div className="absolute -bottom-1/3 -left-1/4 h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_35%,transparent),transparent)]" />
         <div className="absolute -top-1/4 right-0 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-deep-400)_28%,transparent),transparent)]" />
       </div>
+
+      <HeroParticles seed={8} />
 
       <Container>
         <ServiceBreadcrumb current="IoT" />

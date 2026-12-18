@@ -32,32 +32,44 @@ import {
   revealBlock,
   revealHeading,
 } from "@/components/ui/section";
-import { AI_SERVICE, RelatedServices, ServiceBreadcrumb } from "@/components/services/shared";
+import {
+  AI_SERVICE,
+  RelatedServices,
+  ServiceBreadcrumb,
+} from "@/components/services/shared";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
 const SITUATIONS = [
   {
     title: "Documents nobody has time to read",
-    today: "Contracts, reports and support tickets pile up, and people skim them when they can.",
-    withAi: "Key details are pulled out, summarized and sent to the person who needs them.",
+    today:
+      "Contracts, reports and support tickets pile up, and people skim them when they can.",
+    withAi:
+      "Key details are pulled out, summarized and sent to the person who needs them.",
   },
   {
     title: "Questions your team answers every day",
-    today: "The same customer and staff questions take up hours of someone's week.",
-    withAi: "A private assistant answers from your own documents and hands off what it cannot answer.",
+    today:
+      "The same customer and staff questions take up hours of someone's week.",
+    withAi:
+      "A private assistant answers from your own documents and hands off what it cannot answer.",
   },
   {
     title: "Decisions made on stale numbers",
-    today: "Forecasts and priorities depend on spreadsheets that are updated by hand.",
-    withAi: "Models read your operational data as it changes and flag what needs attention.",
+    today:
+      "Forecasts and priorities depend on spreadsheets that are updated by hand.",
+    withAi:
+      "Models read your operational data as it changes and flag what needs attention.",
   },
   {
     title: "Work that moves between systems",
     today: "Staff copy the same data between the ERP, the CRM and their inbox.",
-    withAi: "Repetitive steps run on their own, and people approve the exceptions.",
+    withAi:
+      "Repetitive steps run on their own, and people approve the exceptions.",
   },
 ];
 
@@ -110,7 +122,6 @@ const FAQS = [
 // The AI project from the portfolio
 const CASE = projectsData.find((p) => p.id === "proj-4");
 
-
 /* ───────────────────────── Sections ───────────────────────── */
 
 function Hero() {
@@ -121,29 +132,13 @@ function Hero() {
       data-header="dark"
       className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_70%,var(--c-panel)_100%)] pt-32 pb-24 text-white sm:pt-40 sm:pb-32"
     >
-      {/* Background: two soft glows and small particles drifting slowly up and down (still for reduced motion) */}
+      {/* Background: two soft glows, with small particles drifting slowly over them */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-40 right-[-10%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-brand)_45%,transparent)_0%,transparent_65%)]" />
         <div className="absolute -bottom-48 -left-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-glow)_22%,transparent)_0%,transparent_65%)]" />
-        {PARTICLES.map((p, i) => (
-          <span
-            key={i}
-            className="animate-particle absolute rounded-full bg-sky-200"
-            style={
-              {
-                left: `${p.x}%`,
-                top: `${p.y}%`,
-                width: p.size,
-                height: p.size,
-                opacity: p.opacity,
-                boxShadow: p.size > 2.5 ? "0 0 10px 1px color-mix(in srgb, var(--c-highlight) 70%, transparent)" : undefined,
-                "--duration": `${p.duration}s`,
-                "--delay": `-${p.delay}s`,
-              } as React.CSSProperties
-            }
-          />
-        ))}
       </div>
+
+      <HeroParticles />
 
       <Container>
         <ServiceBreadcrumb current="Artificial Intelligence" />
@@ -157,14 +152,22 @@ function Hero() {
               {...revealHeading(2)}
               className="mt-6 text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.04em] sm:text-5xl md:text-[58px]"
             >
-              AI That Works Inside the <Highlight>Processes You Already Run</Highlight>
+              AI That Works Inside the{" "}
+              <Highlight>Processes You Already Run</Highlight>
             </motion.h1>
-            <motion.p {...reveal(3)} className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}>
-              We put AI where it saves real effort: reading documents, answering routine questions and helping your
-              team decide faster. Your people stay in charge, and your data stays yours.
+            <motion.p
+              {...reveal(3)}
+              className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}
+            >
+              We put AI where it saves real effort: reading documents, answering
+              routine questions and helping your team decide faster. Your people
+              stay in charge, and your data stays yours.
             </motion.p>
 
-            <motion.div {...reveal(4)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <motion.div
+              {...reveal(4)}
+              className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4"
+            >
               <button
                 type="button"
                 onClick={() => openQuoteModal(AI_SERVICE)}
@@ -193,7 +196,10 @@ function Hero() {
             >
               {aiCapabilities.map((item) => (
                 <li key={item.id} className="inline-flex items-center gap-2">
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-c-highlight" />
+                  <span
+                    aria-hidden
+                    className="h-1.5 w-1.5 rounded-full bg-c-highlight"
+                  />
                   {item.title}
                 </li>
               ))}
@@ -207,30 +213,36 @@ function Hero() {
   );
 }
 
-// Small particles behind the hero. Spread with fixed steps (not random), so the server and the
-// browser draw them in the same places. Fewer in the middle-left, where the heading sits.
-const fract = (n: number) => n - Math.floor(n);
-const PARTICLES = Array.from({ length: 34 }, (_, i) => {
-  const x = Math.round(fract(0.12 + i * 0.6180339887) * 1000) / 10;
-  const y = Math.round(fract(0.31 + i * 0.4142135624) * 1000) / 10;
-  const big = i % 7 === 0;
-  return {
-    x,
-    y,
-    size: big ? 3.5 : 1.5 + (i % 3) * 0.5,
-    opacity: x < 50 && y > 25 && y < 70 ? 0.18 : big ? 0.8 : 0.35 + (i % 4) * 0.1,
-    duration: 7 + (i % 5) * 1.5,
-    delay: (i % 6) * 1.3,
-  };
-});
-
 // Hero picture: the four kinds of work from "Where It Fits", wired to one AI core.
 // Coordinates are in the drawing's 400 x 400 space; labels sit at the trace ends.
-const TRACES: { d: string; end: [number, number]; label?: string; icon?: LucideIcon; below?: boolean }[] = [
+const TRACES: {
+  d: string;
+  end: [number, number];
+  label?: string;
+  icon?: LucideIcon;
+  below?: boolean;
+}[] = [
   { d: "M165 130 V92 H80", end: [80, 92], label: "Documents", icon: FileText },
-  { d: "M235 130 V92 H320", end: [320, 92], label: "Questions", icon: MessagesSquare },
-  { d: "M165 270 V308 H80", end: [80, 308], label: "Decisions", icon: ChartLine, below: true },
-  { d: "M235 270 V308 H320", end: [320, 308], label: "Workflows", icon: Workflow, below: true },
+  {
+    d: "M235 130 V92 H320",
+    end: [320, 92],
+    label: "Questions",
+    icon: MessagesSquare,
+  },
+  {
+    d: "M165 270 V308 H80",
+    end: [80, 308],
+    label: "Decisions",
+    icon: ChartLine,
+    below: true,
+  },
+  {
+    d: "M235 270 V308 H320",
+    end: [320, 308],
+    label: "Workflows",
+    icon: Workflow,
+    below: true,
+  },
   { d: "M130 200 H36", end: [36, 200] },
   { d: "M270 200 H364", end: [364, 200] },
 ];
@@ -253,7 +265,10 @@ function AiCore() {
       {/* Light under the core */}
       <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-glow)_40%,transparent)_0%,transparent_70%)] blur-2xl" />
 
-      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full overflow-visible">
+      <svg
+        viewBox="0 0 400 400"
+        className="absolute inset-0 h-full w-full overflow-visible"
+      >
         <defs>
           <linearGradient id="ai-trace" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="var(--c-highlight)" />
@@ -263,7 +278,12 @@ function AiCore() {
 
         {/* Pins */}
         {PINS.map((p) => (
-          <g key={p} className="stroke-sky-300/35" strokeWidth="2" strokeLinecap="round">
+          <g
+            key={p}
+            className="stroke-sky-300/35"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
             <line x1={p} y1="122" x2={p} y2="130" />
             <line x1={p} y1="270" x2={p} y2="278" />
             <line x1="122" y1={p} x2="130" y2={p} />
@@ -297,26 +317,31 @@ function AiCore() {
 
       {/* The core */}
       <div className="absolute inset-[32.5%] flex flex-col items-center justify-center rounded-[22%] border border-sky-300/40 bg-[linear-gradient(145deg,var(--c-deep-600)_0%,var(--c-deep-800)_55%,var(--c-ink)_100%)] shadow-[0_0_0_6px_color-mix(in_srgb,var(--c-highlight)_8%,transparent),0_30px_60px_-20px_color-mix(in_srgb,var(--c-glow)_60%,transparent),inset_0_1px_0_rgb(255_255_255/0.15)]">
-        <BrainCircuit className="h-[34%] w-[34%] text-c-highlight" strokeWidth={1.4} />
+        <BrainCircuit
+          className="h-[34%] w-[34%] text-c-highlight"
+          strokeWidth={1.4}
+        />
         <span className="mt-[6%] font-mono text-[10px] tracking-[0.2em] text-sky-200/80 uppercase sm:text-[11px]">
           Your AI
         </span>
       </div>
 
       {/* Labels at the trace ends */}
-      {TRACES.filter((t) => t.label).map(({ label, icon: Icon, end, below }) => (
-        <span
-          key={label}
-          style={{ left: `${end[0] / 4}%`, top: `${end[1] / 4}%` }}
-          className={cn(
-            "absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-c-ink/80 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-slate-100 backdrop-blur-md sm:text-[13px]",
-            below ? "translate-y-3" : "-translate-y-[calc(100%+0.75rem)]",
-          )}
-        >
-          {Icon && <Icon className="h-3.5 w-3.5 text-c-highlight" />}
-          {label}
-        </span>
-      ))}
+      {TRACES.filter((t) => t.label).map(
+        ({ label, icon: Icon, end, below }) => (
+          <span
+            key={label}
+            style={{ left: `${end[0] / 4}%`, top: `${end[1] / 4}%` }}
+            className={cn(
+              "absolute inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-c-ink/80 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-slate-100 backdrop-blur-md sm:text-[13px]",
+              below ? "translate-y-3" : "-translate-y-[calc(100%+0.75rem)]",
+            )}
+          >
+            {Icon && <Icon className="h-3.5 w-3.5 text-c-highlight" />}
+            {label}
+          </span>
+        ),
+      )}
 
       {/* What stays true whatever it does */}
       <span className="absolute bottom-0 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 text-xs whitespace-nowrap text-slate-400 sm:text-[13px]">
@@ -330,7 +355,10 @@ function AiCore() {
 /** Four situations, each shown as today vs with AI. Editorial list, heading pinned on desktop. */
 function Situations() {
   return (
-    <section data-header="light" className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}>
+    <section
+      data-header="light"
+      className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -340,33 +368,57 @@ function Situations() {
               eyebrow="Where It Fits"
               title={
                 <>
-                  Start With the Work That <Highlight tone="light">Slows You Down</Highlight>
+                  Start With the Work That{" "}
+                  <Highlight tone="light">Slows You Down</Highlight>
                 </>
               }
             />
-            <motion.p {...reveal(2)} className={cn(descriptionClass("light"), "mt-6 max-w-md")}>
-              Good AI projects begin with a task people already find tedious, not with a model looking for a
-              problem. These are the places we usually start.
+            <motion.p
+              {...reveal(2)}
+              className={cn(descriptionClass("light"), "mt-6 max-w-md")}
+            >
+              Good AI projects begin with a task people already find tedious,
+              not with a model looking for a problem. These are the places we
+              usually start.
             </motion.p>
           </div>
 
           <ol className="border-t border-c-ink/10">
             {SITUATIONS.map((item, i) => (
-              <motion.li key={item.title} {...reveal(i % 2)} className="border-b border-c-ink/10 py-8 sm:py-10">
+              <motion.li
+                key={item.title}
+                {...reveal(i % 2)}
+                className="border-b border-c-ink/10 py-8 sm:py-10"
+              >
                 <div className="flex items-baseline gap-4">
                   <span className={cn(monoLabel, "font-semibold text-c-brand")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-2xl">{item.title}</h3>
+                  <h3 className="text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-2xl">
+                    {item.title}
+                  </h3>
                 </div>
                 <dl className="mt-5 grid gap-4 sm:ml-9 sm:grid-cols-2 sm:gap-8">
                   <div>
-                    <dt className={cn(monoLabel, "text-slate-500 uppercase")}>Today</dt>
-                    <dd className="mt-1.5 text-[15px] leading-7 text-slate-600">{item.today}</dd>
+                    <dt className={cn(monoLabel, "text-slate-500 uppercase")}>
+                      Today
+                    </dt>
+                    <dd className="mt-1.5 text-[15px] leading-7 text-slate-600">
+                      {item.today}
+                    </dd>
                   </div>
                   <div className="border-l-2 border-c-highlight pl-4">
-                    <dt className={cn(monoLabel, "font-semibold text-c-brand uppercase")}>With AI</dt>
-                    <dd className="mt-1.5 text-[15px] leading-7 text-c-ink">{item.withAi}</dd>
+                    <dt
+                      className={cn(
+                        monoLabel,
+                        "font-semibold text-c-brand uppercase",
+                      )}
+                    >
+                      With AI
+                    </dt>
+                    <dd className="mt-1.5 text-[15px] leading-7 text-c-ink">
+                      {item.withAi}
+                    </dd>
                   </div>
                 </dl>
               </motion.li>
@@ -403,8 +455,12 @@ function Capabilities() {
               </>
             }
           />
-          <motion.p {...reveal(2)} className="max-w-md text-base leading-7 text-slate-600 lg:pb-2">
-            Each one is built around your data and deployed for production, not left as a demo.
+          <motion.p
+            {...reveal(2)}
+            className="max-w-md text-base leading-7 text-slate-600 lg:pb-2"
+          >
+            Each one is built around your data and deployed for production, not
+            left as a demo.
           </motion.p>
         </div>
 
@@ -438,15 +494,27 @@ function Capabilities() {
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
-                      <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em]">{item.title}</h3>
-                      <p className="mt-1 text-sm text-c-brand">{item.subtitle}</p>
+                      <h3 className="text-lg leading-snug font-semibold tracking-[-0.02em]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-sm text-c-brand">
+                        {item.subtitle}
+                      </p>
                     </div>
                   </div>
-                  <p className="text-[15px] leading-7 text-slate-600">{item.description}</p>
+                  <p className="text-[15px] leading-7 text-slate-600">
+                    {item.description}
+                  </p>
                   <ul className="space-y-2">
                     {item.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-sm leading-6 text-c-ink">
-                        <span aria-hidden className="mt-2.5 h-1 w-3 shrink-0 rounded-full bg-c-highlight" />
+                      <li
+                        key={h}
+                        className="flex items-start gap-2.5 text-sm leading-6 text-c-ink"
+                      >
+                        <span
+                          aria-hidden
+                          className="mt-2.5 h-1 w-3 shrink-0 rounded-full bg-c-highlight"
+                        />
                         {h}
                       </li>
                     ))}
@@ -483,13 +551,23 @@ function CaseNote() {
             <motion.div {...reveal(0)}>
               <Eyebrow>From Our Work</Eyebrow>
             </motion.div>
-            <motion.h2 {...revealHeading(1)} className={cn(headingClass("dark"), "mt-6")}>
+            <motion.h2
+              {...revealHeading(1)}
+              className={cn(headingClass("dark"), "mt-6")}
+            >
               {CASE.title}
             </motion.h2>
-            <motion.p {...reveal(2)} className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}>
+            <motion.p
+              {...reveal(2)}
+              className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}
+            >
               {CASE.description}
             </motion.p>
-            <motion.ul {...reveal(3)} aria-label="Technology used" className="mt-7 flex flex-wrap gap-2">
+            <motion.ul
+              {...reveal(3)}
+              aria-label="Technology used"
+              className="mt-7 flex flex-wrap gap-2"
+            >
               {CASE.techStack.map((tech) => (
                 <li
                   key={tech}
@@ -501,7 +579,7 @@ function CaseNote() {
             </motion.ul>
             <motion.div {...reveal(4)} className="mt-9">
               <Link
-                href="/#work"
+                href="/our-work"
                 className="group inline-flex items-center gap-2 text-base font-semibold text-sky-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 See more of our work
@@ -521,8 +599,12 @@ function CaseNote() {
               <p className="text-7xl leading-none font-semibold tracking-[-0.05em] tabular-nums sm:text-8xl">
                 {figure}
               </p>
-              <p className="mt-4 text-lg font-semibold text-sky-300">{rest.join(" ")}</p>
-              <p className="mt-2 max-w-xs text-sm leading-6 text-slate-400">{CASE.categoryLabel}</p>
+              <p className="mt-4 text-lg font-semibold text-sky-300">
+                {rest.join(" ")}
+              </p>
+              <p className="mt-2 max-w-xs text-sm leading-6 text-slate-400">
+                {CASE.categoryLabel}
+              </p>
             </motion.div>
           )}
         </div>
@@ -534,7 +616,10 @@ function CaseNote() {
 /** Four phases on one line: numbered stops along a rule (stacked on phones) */
 function Engagement() {
   return (
-    <section data-header="light" className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}>
+    <section
+      data-header="light"
+      className={cn("relative w-full bg-white text-c-ink", SECTION_Y)}
+    >
       <Container>
         <SectionHeader
           tone="light"
@@ -542,22 +627,34 @@ function Engagement() {
           eyebrow="How It Runs"
           title={
             <>
-              From First Call to <Highlight tone="light">Running in Production</Highlight>
+              From First Call to{" "}
+              <Highlight tone="light">Running in Production</Highlight>
             </>
           }
         />
 
         <ol className="relative mt-14 grid gap-10 sm:mt-16 md:grid-cols-4 md:gap-8">
           {/* The rule the stops sit on */}
-          <span aria-hidden className="absolute top-5 right-0 left-0 hidden h-px bg-c-ink/10 md:block" />
+          <span
+            aria-hidden
+            className="absolute top-5 right-0 left-0 hidden h-px bg-c-ink/10 md:block"
+          />
           {PHASES.map((phase, i) => (
-            <motion.li key={phase.title} {...reveal(i)} className="relative flex gap-5 md:block">
+            <motion.li
+              key={phase.title}
+              {...reveal(i)}
+              className="relative flex gap-5 md:block"
+            >
               <span className="relative z-10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-c-brand/30 bg-white font-mono text-sm font-semibold text-c-brand shadow-[0_0_0_6px_white]">
                 {i + 1}
               </span>
               <div>
-                <h3 className="text-lg font-semibold tracking-[-0.02em] md:mt-6">{phase.title}</h3>
-                <p className="mt-2 text-[15px] leading-7 text-slate-600">{phase.description}</p>
+                <h3 className="text-lg font-semibold tracking-[-0.02em] md:mt-6">
+                  {phase.title}
+                </h3>
+                <p className="mt-2 text-[15px] leading-7 text-slate-600">
+                  {phase.description}
+                </p>
               </div>
             </motion.li>
           ))}
@@ -591,9 +688,15 @@ function Questions() {
                 </>
               }
             />
-            <motion.p {...reveal(2)} className="mt-6 max-w-sm text-base leading-7 text-slate-600">
+            <motion.p
+              {...reveal(2)}
+              className="mt-6 max-w-sm text-base leading-7 text-slate-600"
+            >
               Something else on your mind?{" "}
-              <Link href="/contact" className="font-semibold text-c-brand hover:underline">
+              <Link
+                href="/contact"
+                className="font-semibold text-c-brand hover:underline"
+              >
                 Ask us directly
               </Link>
               . We reply within 24 hours.
@@ -609,7 +712,9 @@ function Questions() {
                     <Plus aria-hidden className="h-4 w-4" />
                   </span>
                 </summary>
-                <p className="max-w-2xl pb-6 text-base leading-7 text-slate-600">{item.a}</p>
+                <p className="max-w-2xl pb-6 text-base leading-7 text-slate-600">
+                  {item.a}
+                </p>
               </details>
             ))}
           </motion.div>

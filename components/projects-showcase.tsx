@@ -10,6 +10,8 @@ import { useQuoteModal } from "@/context/quote-modal-context";
 
 interface Project {
   id: string;
+  /** Case-study page: /our-work/<slug> */
+  slug: string;
   title: string;
   category: "web" | "mobile" | "odoo" | "cloud";
   categoryLabel: string;
@@ -24,6 +26,7 @@ interface Project {
 export const projectsData: Project[] = [
   {
     id: "proj-1",
+    slug: "enterprise-erp-crm-suite",
     title: "Enterprise ERP & CRM Suite",
     category: "odoo",
     categoryLabel: "Odoo ERP",
@@ -37,6 +40,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "proj-2",
+    slug: "fintech-trading-platform",
     title: "Next-Gen Fintech Trading Platform",
     category: "web",
     categoryLabel: "Web Application",
@@ -50,6 +54,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "proj-3",
+    slug: "smart-logistics-fleet-tracker",
     title: "Smart Logistics & Fleet Tracker",
     category: "mobile",
     categoryLabel: "Mobile App",
@@ -63,6 +68,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "proj-4",
+    slug: "ai-healthcare-diagnostics-portal",
     title: "AI Healthcare Diagnostics Portal",
     category: "cloud",
     categoryLabel: "Cloud & SaaS",
@@ -75,6 +81,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "proj-5",
+    slug: "omnichannel-ecommerce-platform",
     title: "Omnichannel E-Commerce Platform",
     category: "web",
     categoryLabel: "Web Application",
@@ -87,6 +94,7 @@ export const projectsData: Project[] = [
   },
   {
     id: "proj-6",
+    slug: "supply-chain-order-management",
     title: "Supply Chain & Order Management",
     category: "odoo",
     categoryLabel: "Odoo ERP",

@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+import { HeroParticles } from "@/components/ui/hero-particles";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -215,6 +216,8 @@ function Hero() {
           />
         ))}
       </div>
+
+      <HeroParticles seed={6} />
 
       <Container>
         <ServiceBreadcrumb current="Data Science and Analytics" />

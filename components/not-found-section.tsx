@@ -2,20 +2,68 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Briefcase, Code2, Cpu, Home, Mail, Users, type LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Briefcase,
+  Code2,
+  Cpu,
+  Home,
+  Mail,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
 import AmbientBackground from "@/components/ui/ambient-background";
-import { Container, Highlight, descriptionClass, monoLabel, reveal, revealHeading } from "@/components/ui/section";
+import { HeroParticles } from "@/components/ui/hero-particles";
+import {
+  Container,
+  Highlight,
+  descriptionClass,
+  monoLabel,
+  reveal,
+  revealHeading,
+} from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 
 // Only pages and home page sections that exist today
-const DESTINATIONS: { href: string; label: string; note: string; icon: LucideIcon }[] = [
+const DESTINATIONS: {
+  href: string;
+  label: string;
+  note: string;
+  icon: LucideIcon;
+}[] = [
   { href: "/", label: "Home", note: "Start from the beginning", icon: Home },
-  { href: "/#services", label: "Services", note: "AI, ERP, web, mobile and cloud", icon: Code2 },
-  { href: "/#work", label: "Our Work", note: "Projects we have delivered", icon: Briefcase },
-  { href: "/#technology", label: "Technology", note: "The stack we build with", icon: Cpu },
-  { href: "/about", label: "About Us", note: "The team behind the work", icon: Users },
-  { href: "/contact", label: "Contact", note: "Reply within 24 hours", icon: Mail },
+  {
+    href: "/services",
+    label: "Services",
+    note: "AI, ERP, web, mobile and cloud",
+    icon: Code2,
+  },
+  {
+    href: "/our-work",
+    label: "Our Work",
+    note: "Projects we have delivered",
+    icon: Briefcase,
+  },
+  {
+    href: "/#technology",
+    label: "Technology",
+    note: "The stack we build with",
+    icon: Cpu,
+  },
+  {
+    href: "/about",
+    label: "About Us",
+    note: "The team behind the work",
+    icon: Users,
+  },
+  {
+    href: "/contact",
+    label: "Contact",
+    note: "Reply within 24 hours",
+    icon: Mail,
+  },
 ];
 
 /**
@@ -34,6 +82,7 @@ export default function NotFoundSection() {
         className="relative isolate flex min-h-[max(100svh,720px)] w-full items-center overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_60%,var(--c-panel)_100%)] pt-32 pb-20 text-white sm:pt-36 sm:pb-24"
       >
         <AmbientBackground variant="dark" />
+        <HeroParticles seed={10} quiet="center" />
 
         <Container>
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -45,7 +94,10 @@ export default function NotFoundSection() {
               className="flex items-center justify-center bg-gradient-to-b from-white to-sky-300 bg-clip-text text-[clamp(7rem,24vw,13rem)] leading-none font-bold tracking-[-0.06em] text-transparent select-none"
             >
               <span>4</span>
-              <svg viewBox="0 0 80 100" className="mx-[0.02em] h-[0.74em] w-[0.6em] overflow-visible">
+              <svg
+                viewBox="0 0 80 100"
+                className="mx-[0.02em] h-[0.74em] w-[0.6em] overflow-visible"
+              >
                 <defs>
                   <linearGradient id="nf-loop" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#ffffff" />
@@ -60,10 +112,19 @@ export default function NotFoundSection() {
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
                   animate={{ pathLength: 1 }}
-                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+                  transition={{
+                    duration: 1.4,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: 0.2,
+                  }}
                 />
                 {/* Where the loop should have closed */}
-                <circle cx="46" cy="11.5" r="2.6" className="fill-c-highlight" />
+                <circle
+                  cx="46"
+                  cy="11.5"
+                  r="2.6"
+                  className="fill-c-highlight"
+                />
               </svg>
               <span>4</span>
             </motion.div>
@@ -75,8 +136,12 @@ export default function NotFoundSection() {
               This Page Is Not <Highlight>Part of the Build</Highlight>
             </motion.h1>
 
-            <motion.p {...reveal(2)} className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}>
-              The link may be old, or the address may have a typo. Everything else is where it should be.
+            <motion.p
+              {...reveal(2)}
+              className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}
+            >
+              The link may be old, or the address may have a typo. Everything
+              else is where it should be.
             </motion.p>
 
             {/* The address that failed */}
@@ -114,8 +179,14 @@ export default function NotFoundSection() {
           </div>
 
           {/* Places that do exist */}
-          <nav aria-label="Popular pages" className="mx-auto mt-16 max-w-4xl sm:mt-20">
-            <motion.p {...reveal(0)} className={cn(monoLabel, "text-center text-sky-300/80 uppercase")}>
+          <nav
+            aria-label="Popular pages"
+            className="mx-auto mt-16 max-w-4xl sm:mt-20"
+          >
+            <motion.p
+              {...reveal(0)}
+              className={cn(monoLabel, "text-center text-sky-300/80 uppercase")}
+            >
               Or pick up from here
             </motion.p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -126,11 +197,19 @@ export default function NotFoundSection() {
                     className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:hover:translate-y-0"
                   >
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/10 text-sky-300 transition-colors duration-300 group-hover:border-sky-400/60 group-hover:bg-sky-400/20">
-                      <Icon aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                      <Icon
+                        aria-hidden
+                        className="h-[18px] w-[18px]"
+                        strokeWidth={1.75}
+                      />
                     </span>
                     <span className="min-w-0 flex-1 text-left">
-                      <span className="block text-[15px] font-semibold">{label}</span>
-                      <span className="block truncate text-sm text-slate-400">{note}</span>
+                      <span className="block text-[15px] font-semibold">
+                        {label}
+                      </span>
+                      <span className="block truncate text-sm text-slate-400">
+                        {note}
+                      </span>
                     </span>
                     <ArrowUpRight
                       aria-hidden
