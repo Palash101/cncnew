@@ -1,20 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import {
-  ArrowRight,
-  ArrowUp,
-  ChevronDown,
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-  Sparkles,
-} from "lucide-react";
-import { useLenis } from "lenis/react";
+import { usePathname } from "next/navigation";
+import { ArrowRight, ArrowUp, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
+import { useLenis } from "lenis/react";
 import { WORK_INDEX } from "@/components/our-work/shared";
 import { SERVICE_GROUPS } from "@/components/services/shared";
 import { useQuoteModal } from "@/context/quote-modal-context";
@@ -22,9 +14,16 @@ import {
   Container,
   Highlight,
   TopHairline,
+  descriptionClass,
+  headingClass,
+  monoLabel,
   reveal,
+  revealHeading,
 } from "@/components/ui/section";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/inquiry";
 import { cn } from "@/lib/utils";
+
+type FooterLinkItem = { href: string; label: string };
 
 // Same routes as the header menu, from the same shared lists, so the two never drift apart
 const SERVICE_COLUMN = SERVICE_GROUPS.map((g) => ({
@@ -41,10 +40,17 @@ const WORK_COLUMN = [
   title: g.title,
   links: g.links.map((w) => ({ href: w.href, label: w.title })),
 }));
-const COMPANY_LINKS = [
+const COMPANY_LINKS: FooterLinkItem[] = [
   { href: "/technology", label: "Technology" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
+];
+const LEGAL = ["Privacy Policy", "Terms of Service", "Security Governance"];
+
+// Same email and phone as the contact page and quote popup
+const DIRECT_LINES = [
+  { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { label: "Call", value: CONTACT_PHONE.label, href: CONTACT_PHONE.href },
 ];
 
 const SOCIALS = [
@@ -70,130 +76,137 @@ const SOCIALS = [
   },
 ];
 
-const CONTACTS = [
-  {
-    icon: Mail,
-    label: "discuss@craftandcode.in",
-    href: "mailto:discuss@craftandcode.in",
-  },
-  { icon: Phone, label: "+91-72249 01787", href: "tel:+917224901787" },
-  { icon: MapPin, label: "Global Delivery Centers in USA & India" },
-];
-
-// One set of text styles for every footer column
-const columnTitle =
-  "mb-6 flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-white uppercase before:h-1.5 before:w-1.5 before:rounded-full before:bg-sky-400";
-const groupLabel =
-  "mb-3 font-mono text-[11px] tracking-[0.06em] text-slate-400/80 uppercase";
+const focusRing =
+  "focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400";
 // Every footer link: pure white at rest; on hover it turns the light brand blue and picks up a soft glow
-const linkHover =
-  "text-white transition-[color,text-shadow] duration-300 hover:text-c-highlight-soft hover:[text-shadow:0_0_14px_color-mix(in_srgb,var(--c-highlight)_75%,transparent)] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 motion-reduce:transition-none";
-const linkClass = `group/link inline-flex items-center text-[14.5px] leading-6 ${linkHover}`;
-const allLink =
-  "group/all inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 transition-colors hover:text-white focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400";
+const linkHover = `text-white transition-[color,text-shadow] duration-300 hover:text-c-highlight-soft hover:[text-shadow:0_0_14px_color-mix(in_srgb,var(--c-highlight)_75%,transparent)] motion-reduce:transition-none ${focusRing}`;
+// Column heads read like an index: name on the left, how many entries on the right, a rule underneath
+const columnHead =
+  "flex w-full items-center justify-between gap-3 border-b border-white/10 pb-4 text-[13px] font-semibold tracking-[0.14em] text-white uppercase";
+const groupLabel = cn(
+  monoLabel,
+  "mb-3 text-[11px] text-slate-400/80 uppercase",
+);
+const allLink = `group/all inline-flex items-center gap-1.5 text-sm font-semibold text-sky-300 transition-colors hover:text-white ${focusRing}`;
 
-/** Link text with an arrow that opens on its left on hover, easing the words a little to the right */
-function LinkText({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="flex min-w-0 items-center">
-      <span
-        aria-hidden
-        className="inline-flex w-0 shrink-0 overflow-hidden opacity-0 transition-[width,opacity] duration-300 ease-out group-hover/link:w-[1.125rem] group-hover/link:opacity-100 motion-reduce:transition-none"
-      >
-        <ArrowRight className="h-3.5 w-3.5 shrink-0 -translate-x-full transition-transform duration-300 ease-out group-hover/link:translate-x-0 motion-reduce:transition-none" />
-      </span>
-      <span className="min-w-0 break-words">{children}</span>
-    </span>
-  );
-}
+const pad = (n: number) => String(n).padStart(2, "0");
 
-/** A footer link with an arrow that slides in on hover */
+/** A footer link: on hover an arrow opens on its left and eases the words a little to the right */
 function FooterLink({
   href,
   label,
   className,
-}: {
-  href: string;
-  label: string;
-  className?: string;
-}) {
+}: FooterLinkItem & { className?: string }) {
   return (
-    <Link href={href} className={cn(linkClass, className)}>
-      <LinkText>{label}</LinkText>
+    <Link
+      href={href}
+      className={cn(
+        "group/link relative inline-flex items-center text-[14.5px] leading-6",
+        linkHover,
+        className,
+      )}
+    >
+      {/* Arrow and shift are drawn with transforms only, so the line length never changes on hover */}
+      <ArrowRight
+        aria-hidden
+        className="absolute top-1/2 left-0 h-3.5 w-3.5 -translate-x-2 -translate-y-1/2 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover/link:translate-x-0 group-hover/link:opacity-100 motion-reduce:transition-none"
+      />
+      <span className="min-w-0 transition-transform duration-300 ease-out group-hover/link:translate-x-[1.125rem] motion-reduce:transition-none">
+        {label}
+      </span>
     </Link>
   );
 }
 
-/** A grouped link column (Services, Our Work): sub-groups, then a link to the overview page */
+function LinkList({ links }: { links: FooterLinkItem[] }) {
+  return (
+    <ul className="space-y-2">
+      {links.map((l) => (
+        <li key={l.href}>
+          <FooterLink {...l} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * One navigation column. On phones the long lists fold away behind their heading,
+ * so the footer does not turn into a wall of links; from tablets up everything is open.
+ */
 function LinkColumn({
+  id,
   title,
+  index,
   groups,
   all,
-  index,
-  id,
+  foldOnPhone = false,
 }: {
   id: string;
   title: string;
-  groups: { title: string; links: { href: string; label: string }[] }[];
-  all: { href: string; label: string };
   index: number;
+  groups: { title?: string; links: FooterLinkItem[] }[];
+  all?: FooterLinkItem;
+  foldOnPhone?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const panelId = `footer-${id}`;
+  const count = groups.reduce((n, g) => n + g.links.length, 0);
 
   return (
-    <motion.nav
-      {...reveal(index)}
-      aria-label={title}
-      className="border-b border-white/[0.08] pb-5 sm:border-0 sm:pb-0"
-    >
-      {/* Phones: the long lists fold away behind their heading */}
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((v) => !v)}
-        className={cn(
-          columnTitle,
-          "mb-0 w-full cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400 sm:hidden",
-        )}
-      >
-        <span className="flex-1 text-left">{title}</span>
-        <ChevronDown
-          aria-hidden
+    <motion.nav {...reveal(index)} aria-label={title}>
+      {foldOnPhone && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+          className={cn(columnHead, "cursor-pointer sm:hidden", focusRing)}
+        >
+          {title}
+          <ChevronDown
+            aria-hidden
+            className={cn(
+              "h-4 w-4 text-slate-400 transition-transform duration-300 motion-reduce:transition-none",
+              open && "rotate-180",
+            )}
+          />
+        </button>
+      )}
+      <h4 className={cn(columnHead, foldOnPhone && "hidden sm:flex")}>
+        {title}
+        <span
           className={cn(
-            "h-4 w-4 text-slate-400 transition-transform duration-300 motion-reduce:transition-none",
-            open && "rotate-180",
+            monoLabel,
+            "font-normal tracking-normal text-slate-500",
           )}
-        />
-      </button>
-      <h4 className={cn(columnTitle, "hidden sm:flex")}>{title}</h4>
+        >
+          {pad(count)}
+        </span>
+      </h4>
+
       <div
         id={panelId}
         className={cn(
-          "space-y-7 pt-5 sm:block sm:pt-0",
-          open ? "block" : "hidden",
+          "mt-6 space-y-7",
+          foldOnPhone && !open && "hidden sm:block",
         )}
       >
-        {groups.map((group) => (
-          <div key={group.title}>
-            <p className={groupLabel}>{group.title}</p>
-            <ul className="space-y-2">
-              {group.links.map((l) => (
-                <li key={l.href}>
-                  <FooterLink {...l} />
-                </li>
-              ))}
-            </ul>
+        {groups.map((group, i) => (
+          <div key={group.title ?? i}>
+            {group.title && <p className={groupLabel}>{group.title}</p>}
+            <LinkList links={group.links} />
           </div>
         ))}
-        <Link href={all.href} className={allLink}>
-          {all.label}
-          <ArrowRight
-            aria-hidden
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5 motion-reduce:transition-none"
-          />
-        </Link>
+        {all && (
+          <Link href={all.href} className={allLink}>
+            {all.label}
+            <ArrowRight
+              aria-hidden
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover/all:translate-x-0.5 motion-reduce:transition-none"
+            />
+          </Link>
+        )}
       </div>
     </motion.nav>
   );
@@ -201,6 +214,8 @@ function LinkColumn({
 
 export default function Footer() {
   const { openQuoteModal } = useQuoteModal();
+  // The contact page already carries the full form, so the footer skips its own call to action there
+  const showCta = usePathname() !== "/contact";
   const lenis = useLenis();
   const toTop = () => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -211,93 +226,132 @@ export default function Footer() {
   return (
     <footer
       data-header="dark"
-      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-ink)_0%,var(--c-night)_42%,var(--color-slate-950)_100%)] text-slate-300"
+      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-ink)_0%,var(--c-night)_45%,var(--color-slate-950)_100%)] text-slate-300"
     >
       {/* No dividing line after a section that blends into the footer (the technology stack) */}
       <div className="[main:has([data-blend-footer])+footer_&]:hidden">
         <TopHairline />
       </div>
 
-      {/* Restrained light: one glow behind the call to action, one faint pool low on the right */}
+      {/* Still light only: one pool behind the call to action, a fainter one low on the right */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-48 left-[8%] h-[30rem] w-[52rem] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_32%,transparent),transparent)]" />
-        <div className="absolute -right-40 bottom-[-12rem] h-[26rem] w-[34rem] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_10%,transparent),transparent)]" />
+        <div className="absolute -top-56 -left-24 h-[32rem] w-[48rem] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_30%,transparent),transparent)]" />
+        <div className="absolute -right-48 bottom-[-14rem] h-[28rem] w-[36rem] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_9%,transparent),transparent)]" />
       </div>
 
-      {/* ───────── A. Call to action ───────── */}
-      <div id="contact" className="scroll-mt-16">
-        <Container className="py-16 sm:py-20">
-          <motion.div
-            {...reveal(0)}
-            className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16"
-          >
-            <div>
-              <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-sky-300 uppercase">
-                <Sparkles className="h-3.5 w-3.5" />
-                Ready to Start Your Next Project?
-              </p>
-              <h3 className="mt-5 text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.25rem]">
-                Let&apos;s Build Something <br className="hidden sm:block" />
-                <Highlight>Extraordinary Together</Highlight>
-              </h3>
-              <p className="mt-5 max-w-lg text-base leading-7 text-slate-400">
-                Work with our engineers to launch custom AI models, enterprise
-                ERP platforms and high-performance web applications.
-              </p>
-            </div>
-
-            <div className="w-full lg:justify-self-end">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  openQuoteModal();
-                }}
-                className="flex w-full flex-col gap-2 rounded-2xl border border-white/12 bg-white/[0.04] p-2 transition-[border-color,box-shadow] duration-300 focus-within:border-sky-400/60 focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-highlight)_16%,transparent)] sm:flex-row"
+      {/* ───────── A. Start a project ───────── */}
+      {showCta && (
+        <div id="contact" className="scroll-mt-16">
+          <Container className="pt-16 pb-6 sm:pt-24 sm:pb-8">
+            {/* The call to action sits on its own lit panel, set apart from the index below */}
+            <motion.div
+              {...reveal(0)}
+              className="relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,color-mix(in_srgb,var(--c-panel)_80%,transparent)_0%,color-mix(in_srgb,var(--c-ink)_55%,transparent)_100%)] px-6 py-12 shadow-[0_40px_120px_-40px_rgba(2,6,23,0.9)] sm:px-12 sm:py-16 lg:px-16 lg:py-20"
+            >
+              {/* Still light: a beam falling from the top edge, and a bright seam along it */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -z-10"
               >
-                <div className="relative w-full sm:flex-1">
-                  <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    type="email"
-                    placeholder="Your work email"
-                    aria-label="Work email address"
-                    className="h-13 w-full rounded-xl bg-transparent pr-4 pl-11 text-[15px] text-white placeholder-slate-400 focus:outline-none"
-                  />
+                <div className="absolute -top-24 left-[12%] h-80 w-[min(40rem,90%)] bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--c-highlight)_24%,transparent),transparent_68%)]" />
+                <div className="absolute inset-x-[8%] top-0 h-px bg-gradient-to-r from-transparent via-c-highlight/70 to-transparent" />
+                <div className="absolute -right-32 -bottom-40 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_35%,transparent),transparent)]" />
+              </div>
+
+              <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-20">
+                <div>
+                  <motion.p
+                    {...reveal(0)}
+                    className={cn(monoLabel, "text-sky-300/90 uppercase")}
+                  >
+                    Start a project
+                  </motion.p>
+                  <motion.h2
+                    {...revealHeading(1)}
+                    className={cn(headingClass("dark"), "mt-5")}
+                  >
+                    Have Something to Build? <br className="hidden sm:block" />
+                    <Highlight>Let&apos;s Talk It Through</Highlight>
+                  </motion.h2>
+                  <motion.p
+                    {...reveal(2)}
+                    className={cn(descriptionClass("dark"), "mt-5 max-w-lg")}
+                  >
+                    Share your requirements and our lead technical architects
+                    will get back to you within 24 hours.
+                  </motion.p>
                 </div>
-                <button
-                  type="submit"
-                  className="group inline-flex h-13 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-7 text-[15px] font-semibold text-c-ink transition-colors duration-300 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Get Started
-                  <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
-                </button>
-              </form>
-              <p className="mt-3 flex items-center gap-2 pl-1 text-[13px] text-slate-400">
-                <span
-                  aria-hidden
-                  className="h-1.5 w-1.5 rounded-full bg-emerald-400/80"
-                />
-                We reply within 24 hours.
-              </p>
-            </div>
-          </motion.div>
-        </Container>
-      </div>
 
-      {/* Soft divider between the call to action and the company content */}
-      <Container>
-        <div
-          aria-hidden
-          className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
-        />
-      </Container>
+                <motion.div {...reveal(3)}>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      openQuoteModal();
+                    }}
+                  >
+                    <label
+                      htmlFor="footer-email"
+                      className={cn(monoLabel, "text-slate-400 uppercase")}
+                    >
+                      Work email
+                    </label>
+                    {/* A single ruled line rather than a boxed field; the rule lights up while typing */}
+                    <div className="mt-2 flex items-center gap-3 border-b border-white/20 pb-3 transition-colors duration-300 focus-within:border-c-highlight">
+                      <input
+                        id="footer-email"
+                        type="email"
+                        placeholder="you@company.com"
+                        className="h-12 min-w-0 flex-1 bg-transparent text-lg text-white placeholder-slate-500 focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        className="group/go inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-c-ink transition-colors duration-300 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 sm:text-[15px]"
+                      >
+                        Get Started
+                        <ArrowRight
+                          aria-hidden
+                          className="h-4 w-4 transition-transform duration-300 group-hover/go:translate-x-0.5 motion-reduce:transition-none"
+                        />
+                      </button>
+                    </div>
+                  </form>
 
-      {/* ───────── B. Brand, navigation, contact ───────── */}
+                  {/* Or skip the form entirely */}
+                  <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
+                    {DIRECT_LINES.map((line) => (
+                      <div key={line.label}>
+                        <dt
+                          className={cn(monoLabel, "text-slate-400 uppercase")}
+                        >
+                          {line.label}
+                        </dt>
+                        <dd className="mt-1.5">
+                          <a
+                            href={line.href}
+                            className={cn(
+                              "text-[15px] font-semibold whitespace-nowrap",
+                              linkHover,
+                            )}
+                          >
+                            {line.value}
+                          </a>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </motion.div>
+              </div>
+            </motion.div>
+          </Container>
+        </div>
+      )}
+
+      {/* ───────── B. Studio and site index ───────── */}
       <Container className="py-14 sm:py-16">
-        <div className="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-x-12">
-          {/* Brand + social */}
+        <div className="grid grid-cols-1 gap-y-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.05fr)_minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-x-12">
           <motion.div
             {...reveal(0)}
-            className="mb-6 sm:col-span-2 sm:mb-0 lg:col-span-1"
+            className="mb-4 sm:col-span-2 sm:mb-0 lg:col-span-1 lg:pr-6"
           >
             <Link
               href="/"
@@ -319,115 +373,80 @@ export default function Footer() {
               for enterprises worldwide.
             </p>
 
-            <div className="mt-7 flex items-center gap-2">
+            <ul
+              className="mt-7 flex items-center gap-2"
+              aria-label="Social profiles"
+            >
               {SOCIALS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-white transition-[color,border-color,background-color,box-shadow] duration-300 hover:border-sky-300/60 hover:bg-sky-400/10 hover:text-c-highlight-soft hover:shadow-[0_0_18px_-2px_color-mix(in_srgb,var(--c-highlight)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
-                >
-                  <svg
-                    className="h-4 w-4 fill-current"
-                    viewBox="0 0 24 24"
-                    aria-hidden
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white transition-[color,border-color,background-color,box-shadow] duration-300 hover:border-sky-300/60 hover:bg-sky-400/10 hover:text-c-highlight-soft hover:shadow-[0_0_18px_-2px_color-mix(in_srgb,var(--c-highlight)_60%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400"
                   >
-                    <path d={s.path} />
-                  </svg>
-                </a>
+                    <svg
+                      className="h-4 w-4 fill-current"
+                      viewBox="0 0 24 24"
+                      aria-hidden
+                    >
+                      <path d={s.path} />
+                    </svg>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </motion.div>
 
           <LinkColumn
-            index={1}
             id="services"
+            index={1}
             title="Services"
             groups={SERVICE_COLUMN}
             all={{ href: "/services", label: "All services" }}
+            foldOnPhone
           />
           <LinkColumn
-            index={2}
             id="work"
+            index={2}
             title="Our Work"
             groups={WORK_COLUMN}
             all={{ href: "/our-work", label: "All projects" }}
+            foldOnPhone
           />
-
-          {/* Company + contact: side by side on tablets, stacked on desktop */}
-          <motion.div
-            {...reveal(3)}
-            className="mt-6 grid gap-10 sm:col-span-2 sm:mt-0 sm:grid-cols-2 sm:gap-10 lg:col-span-1 lg:grid-cols-1 lg:content-start lg:gap-12"
-          >
-            <nav aria-label="Company">
-              <h4 className={columnTitle}>Company</h4>
-              <ul className="space-y-2">
-                {COMPANY_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <FooterLink {...l} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div>
-              <h4 className={columnTitle}>Get in Touch</h4>
-              <ul className="space-y-3">
-                {CONTACTS.map(({ icon: Icon, label, href }) => {
-                  const row = (
-                    <>
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sky-300 transition-colors duration-200 group-hover/contact:border-sky-300/50 group-hover/contact:bg-sky-400/10 group-hover/contact:shadow-[0_0_16px_-2px_color-mix(in_srgb,var(--c-highlight)_55%,transparent)]">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="min-w-0 break-words">{label}</span>
-                    </>
-                  );
-                  return (
-                    <li key={label}>
-                      {href ? (
-                        <a
-                          href={href}
-                          className={`group/link group/contact flex items-center gap-3 text-[14.5px] leading-6 ${linkHover}`}
-                        >
-                          {row}
-                        </a>
-                      ) : (
-                        <span className="group/contact flex items-center gap-3 text-[14.5px] leading-6 text-slate-300">
-                          {row}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </motion.div>
+          <LinkColumn
+            id="company"
+            index={3}
+            title="Company"
+            groups={[{ links: COMPANY_LINKS }]}
+          />
         </div>
       </Container>
 
-      {/* ───────── C. Bottom bar ───────── */}
+      {/* ───────── C. Legal ───────── */}
       <Container>
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] py-7 text-[13px] text-slate-400 md:flex-row">
           <p>© {new Date().getFullYear()} Craft & Code. All rights reserved.</p>
           <nav
             aria-label="Legal"
-            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
+            className="flex flex-wrap items-center justify-center gap-y-2"
           >
-            {["Privacy Policy", "Terms of Service", "Security Governance"].map(
-              (label, i) => (
-                <span key={label} className="inline-flex items-center gap-5">
-                  {i > 0 && (
-                    <span
-                      aria-hidden
-                      className="h-1 w-1 rounded-full bg-slate-600"
-                    />
-                  )}
-                  <FooterLink href="#" label={label} className="text-[13px]" />
-                </span>
-              ),
-            )}
+            {LEGAL.map((label, i) => (
+              <span key={label} className="inline-flex items-center">
+                {i > 0 && (
+                  <span
+                    aria-hidden
+                    className="mr-[1.625rem] ml-2 h-1 w-1 rounded-full bg-slate-600"
+                  />
+                )}
+                <FooterLink
+                  href="#"
+                  label={label}
+                  className="pr-[1.125rem] text-[13px]"
+                />
+              </span>
+            ))}
           </nav>
           <button
             type="button"
@@ -444,6 +463,20 @@ export default function Footer() {
           </button>
         </div>
       </Container>
+
+      {/* ───────── D. Signature ───────── */}
+      {/* The name set large and fading into the bottom edge; decoration only */}
+      <div
+        aria-hidden
+        className="pointer-events-none overflow-hidden select-none"
+      >
+        <motion.p
+          {...reveal(0)}
+          className="-mb-[0.2em] bg-[linear-gradient(180deg,rgba(255,255,255,0.17)_0%,rgba(255,255,255,0.05)_55%,transparent_92%)] bg-clip-text text-center text-[clamp(3.5rem,12.5vw,12rem)] leading-[0.9] font-semibold tracking-[-0.055em] whitespace-nowrap text-transparent"
+        >
+          Craft &amp; Code
+        </motion.p>
+      </div>
     </footer>
   );
 }
