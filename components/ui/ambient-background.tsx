@@ -38,8 +38,17 @@ const ORBS: Record<Variant, Orb[]> = {
   ],
 };
 
-export default function AmbientBackground({ variant, className }: { variant: Variant; className?: string }) {
-  const reduce = useReducedMotion();
+export default function AmbientBackground({
+  variant,
+  className,
+  still = false,
+}: {
+  variant: Variant;
+  className?: string;
+  /** Hold the glows in place (inner pages use still backgrounds; only the home page drifts) */
+  still?: boolean;
+}) {
+  const reduce = useReducedMotion() || still;
 
   return (
     <div

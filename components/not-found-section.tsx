@@ -81,7 +81,7 @@ export default function NotFoundSection() {
         data-header="dark"
         className="relative isolate flex min-h-[max(100svh,720px)] w-full items-center overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_60%,var(--c-panel)_100%)] pt-32 pb-20 text-white sm:pt-36 sm:pb-24"
       >
-        <AmbientBackground variant="dark" />
+        <AmbientBackground variant="dark" still />
         <HeroParticles seed={10} quiet="center" />
 
         <Container>

@@ -21,6 +21,7 @@ import {
 import { motion, MotionConfig } from "motion/react";
 import { STATS } from "@/components/stats-section";
 import AmbientBackground from "@/components/ui/ambient-background";
+import { HeroParticles } from "@/components/ui/hero-particles";
 import {
   Container,
   Eyebrow,
@@ -101,19 +102,24 @@ export default function AboutSection() {
       {/* ───────── Header and numbers ───────── */}
       <section
         data-header="dark"
-        className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_55%,var(--c-panel)_100%)] pt-32 pb-16 text-white sm:pt-40 sm:pb-20"
+        className="relative isolate flex min-h-svh w-full flex-col justify-center overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_55%,var(--c-panel)_100%)] pt-[clamp(6rem,14svh,9rem)] pb-[clamp(1.5rem,5svh,3.5rem)] text-white"
       >
-        <AmbientBackground variant="dark" />
+        {/* Still background: one soft beam of light falling from the top left onto the numbers */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -top-[30%] left-[8%] h-[85%] w-[34rem] -rotate-[18deg] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_42%,transparent),transparent)]" />
+          <div className="absolute right-[-12%] bottom-[-30%] h-[60%] w-[55%] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_12%,transparent),transparent)]" />
+        </div>
+        <HeroParticles seed={23} />
 
         <Container>
           <motion.div {...reveal(0)}>
             <Eyebrow icon={Users}>About Us</Eyebrow>
           </motion.div>
 
-          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <div className="mt-[clamp(1rem,3svh,1.5rem)] grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
             <motion.h1
               {...revealHeading(1)}
-              className="text-[2.25rem] leading-[1.08] font-semibold tracking-[-0.035em] sm:text-5xl md:text-[56px]"
+              className="text-[clamp(2.1rem,min(5vw,6.6svh),3.5rem)] leading-[1.08] font-semibold tracking-[-0.035em]"
             >
               The Engineering Team Behind <Highlight>Craft and Code</Highlight>
             </motion.h1>
@@ -123,7 +129,7 @@ export default function AboutSection() {
             </motion.p>
           </div>
 
-          <ul className="mt-14 grid grid-cols-2 border-t border-white/15 sm:mt-16 lg:grid-cols-4">
+          <ul className="mt-[clamp(2rem,7svh,4rem)] grid grid-cols-2 border-t border-white/15 lg:grid-cols-4">
             {STATS.map((stat, i) => {
               const Icon = stat.icon;
               return (
@@ -131,7 +137,7 @@ export default function AboutSection() {
                   key={stat.label}
                   {...reveal(i)}
                   className={cn(
-                    "border-white/15 py-8 lg:py-10",
+                    "border-white/15 py-[clamp(1.5rem,4.5svh,2.5rem)]",
                     i % 2 === 0 ? "pr-5" : "border-l pl-5 sm:pl-8",
                     i >= 2 && "border-t lg:border-t-0",
                     i === 2 && "lg:border-l lg:pl-8",
@@ -157,7 +163,7 @@ export default function AboutSection() {
         className={cn("relative isolate w-full overflow-hidden bg-white text-c-ink", SECTION_Y)}
       >
         <TopHairline tone="light" />
-        <AmbientBackground variant="white" />
+        <AmbientBackground variant="white" still />
 
         <Container>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -214,7 +220,7 @@ export default function AboutSection() {
           SECTION_Y,
         )}
       >
-        <AmbientBackground variant="ice" />
+        <AmbientBackground variant="ice" still />
 
         <Container>
           <SectionHeader
@@ -245,7 +251,7 @@ export default function AboutSection() {
         className={cn("relative isolate w-full overflow-hidden bg-white text-c-ink", SECTION_Y)}
       >
         <TopHairline tone="light" />
-        <AmbientBackground variant="white" />
+        <AmbientBackground variant="white" still />
 
         <Container>
           {/* Split header, as on the home page sections */}

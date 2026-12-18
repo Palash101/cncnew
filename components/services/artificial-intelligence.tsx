@@ -130,34 +130,34 @@ function Hero() {
   return (
     <section
       data-header="dark"
-      className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_70%,var(--c-panel)_100%)] pt-32 pb-24 text-white sm:pt-40 sm:pb-32"
+      className="relative isolate flex min-h-svh w-full flex-col justify-center overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_70%,var(--c-panel)_100%)] pt-[clamp(5.5rem,12svh,8rem)] pb-[clamp(2.5rem,7svh,4.5rem)] text-white"
     >
-      {/* Background: two soft glows, with small particles drifting slowly over them */}
+      {/* Background: two soft glows, still, with the shared hero particles over them */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-40 right-[-10%] h-[38rem] w-[38rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-brand)_45%,transparent)_0%,transparent_65%)]" />
         <div className="absolute -bottom-48 -left-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-glow)_22%,transparent)_0%,transparent_65%)]" />
       </div>
 
-      <HeroParticles />
+      <HeroParticles seed={0} />
 
       <Container>
         <ServiceBreadcrumb current="Artificial Intelligence" />
 
-        <div className="mt-10 grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 xl:gap-16">
+        <div className="mt-[clamp(1.5rem,4svh,2.5rem)] grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 xl:gap-16">
           <div>
             <motion.div {...reveal(1)}>
               <Eyebrow icon={BrainCircuit}>AI Practice</Eyebrow>
             </motion.div>
             <motion.h1
               {...revealHeading(2)}
-              className="mt-6 text-[2.25rem] leading-[1.06] font-semibold tracking-[-0.04em] sm:text-5xl md:text-[58px]"
+              className="mt-[clamp(0.875rem,2.4svh,1.5rem)] text-[clamp(2rem,min(5vw,6.6svh),3.6rem)] leading-[1.06] font-semibold tracking-[-0.04em]"
             >
               AI That Works Inside the{" "}
               <Highlight>Processes You Already Run</Highlight>
             </motion.h1>
             <motion.p
               {...reveal(3)}
-              className={cn(descriptionClass("dark"), "mt-6 max-w-xl")}
+              className={cn(descriptionClass("dark"), "mt-[clamp(0.875rem,2.4svh,1.5rem)] max-w-xl")}
             >
               We put AI where it saves real effort: reading documents, answering
               routine questions and helping your team decide faster. Your people
@@ -166,12 +166,12 @@ function Hero() {
 
             <motion.div
               {...reveal(4)}
-              className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4"
+              className="mt-[clamp(1.25rem,3.5svh,2.25rem)] flex flex-col gap-3 sm:flex-row sm:gap-4"
             >
               <button
                 type="button"
                 onClick={() => openQuoteModal(AI_SERVICE)}
-                className="group inline-flex h-14 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-8 text-base font-semibold whitespace-nowrap text-c-ink shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--c-highlight)_70%,transparent)] transition-colors duration-300 hover:bg-c-wash-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group inline-flex h-13 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-7 text-base font-semibold whitespace-nowrap text-c-ink shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--c-highlight)_70%,transparent)] transition-colors duration-300 hover:bg-c-wash-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Discuss your AI project
                 <ArrowRight
@@ -181,7 +181,7 @@ function Hero() {
               </button>
               <a
                 href="#what-we-build"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/5 px-8 text-base font-semibold whitespace-nowrap text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-13 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/5 px-7 text-base font-semibold whitespace-nowrap text-white backdrop-blur-sm transition-colors duration-300 hover:border-white/60 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 What we build
                 <ArrowDown aria-hidden className="h-4 w-4" />
@@ -192,7 +192,7 @@ function Hero() {
             <motion.ul
               {...reveal(5)}
               aria-label="What we build with"
-              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-sm text-slate-300"
+              className="mt-[clamp(1.5rem,4.5svh,2.5rem)] flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-[clamp(1rem,3svh,1.5rem)] text-sm text-slate-300"
             >
               {aiCapabilities.map((item) => (
                 <li key={item.id} className="inline-flex items-center gap-2">
@@ -260,7 +260,7 @@ function AiCore() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       aria-hidden
-      className="relative mx-auto aspect-square w-full max-w-[30rem] select-none lg:mr-0 lg:ml-auto"
+      className="relative mx-auto aspect-square w-full max-w-[min(30rem,64svh)] select-none lg:mr-0 lg:ml-auto"
     >
       {/* Light under the core */}
       <div className="absolute inset-[22%] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-glow)_40%,transparent)_0%,transparent_70%)] blur-2xl" />
@@ -441,7 +441,7 @@ function Capabilities() {
         SECTION_Y,
       )}
     >
-      <AmbientBackground variant="ice" />
+      <AmbientBackground variant="ice" still />
 
       <Container>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
@@ -543,7 +543,7 @@ function CaseNote() {
       )}
     >
       <TopHairline />
-      <AmbientBackground variant="dark" />
+      <AmbientBackground variant="dark" still />
 
       <Container>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center lg:gap-16">

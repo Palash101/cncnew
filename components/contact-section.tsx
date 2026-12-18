@@ -4,6 +4,7 @@ import { Clock, ListChecks, Mail, MessagesSquare, Phone, type LucideIcon } from 
 import { motion, MotionConfig } from "motion/react";
 import ContactForm from "@/components/contact-form";
 import AmbientBackground from "@/components/ui/ambient-background";
+import { HeroParticles } from "@/components/ui/hero-particles";
 import {
   Container,
   Eyebrow,
@@ -57,9 +58,14 @@ export default function ContactSection() {
       {/* ───────── Header, contact details and form ───────── */}
       <section
         data-header="dark"
-        className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_55%,var(--c-panel)_100%)] pt-32 pb-20 text-white sm:pt-40 sm:pb-28"
+        className="relative isolate w-full overflow-hidden bg-[linear-gradient(180deg,var(--c-night)_0%,var(--c-ink)_55%,var(--c-panel)_100%)] pt-[clamp(6rem,14svh,9rem)] pb-20 text-white sm:pb-28"
       >
-        <AmbientBackground variant="dark" />
+        {/* Still background: a warm pool of light under the form, a faint one top left */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute top-[18%] right-[-8%] h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_40%,transparent),transparent)]" />
+          <div className="absolute -top-48 -left-40 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_12%,transparent),transparent)]" />
+        </div>
+        <HeroParticles seed={24} />
 
         <Container>
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
@@ -132,7 +138,7 @@ export default function ContactSection() {
         )}
       >
         <TopHairline tone="light" />
-        <AmbientBackground variant="ice" />
+        <AmbientBackground variant="ice" still />
 
         <Container>
           <SectionHeader
