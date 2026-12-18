@@ -377,7 +377,7 @@ function TheDelivery() {
             {...reveal(2)}
             className={cn(descriptionClass("light"), "mx-auto mt-6 max-w-2xl")}
           >
-            From the moment a job is handed out to the moment it is signed for,
+            From the moment a job is handed out to the moment it is delivered,
             the driver stays in one app.
           </motion.p>
         </div>

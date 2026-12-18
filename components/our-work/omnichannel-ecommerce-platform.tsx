@@ -597,7 +597,7 @@ function Result() {
                       ease: EASE,
                       delay: 0.2 + i * 0.25,
                     }}
-                    style={{ height: `${(bar.value / MULTIPLE) * 80}%` }}
+                    style={{ height: `${Math.round((bar.value / MULTIPLE) * 80)}%` }}
                     className={cn("block origin-bottom rounded-t-xl", bar.tone)}
                   />
                 </div>

@@ -536,7 +536,6 @@ function UseCases() {
           <div
             role="tablist"
             aria-label="Use cases"
-            aria-orientation="vertical"
             className="flex gap-2 overflow-x-auto border-b border-slate-200 p-3 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:border-r lg:border-b-0 lg:p-4"
           >
             {USE_CASES.map((u, i) => {

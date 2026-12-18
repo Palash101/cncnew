@@ -122,9 +122,9 @@ export function IndexCard({
           {tag}
         </span>
       </span>
-      <span className="mt-5 text-lg leading-snug font-semibold tracking-[-0.02em] transition-colors group-hover:text-c-brand">
+      <h2 className="mt-5 text-lg leading-snug font-semibold tracking-[-0.02em] transition-colors group-hover:text-c-brand">
         {title}
-      </span>
+      </h2>
       {/* Kept to two lines: the full story is on the page itself */}
       <span className="mt-2 mb-5 line-clamp-2 text-[15px] leading-6 text-slate-600">
         {description}

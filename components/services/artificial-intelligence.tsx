@@ -138,7 +138,7 @@ function Hero() {
         <div className="absolute -bottom-48 -left-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-glow)_22%,transparent)_0%,transparent_65%)]" />
       </div>
 
-      <HeroParticles seed={0} />
+      <HeroParticles seed={0} count={20} quiet="left" />
 
       <Container>
         <ServiceBreadcrumb current="Artificial Intelligence" />
@@ -633,12 +633,8 @@ function Engagement() {
           }
         />
 
-        <ol className="relative mt-14 grid gap-10 sm:mt-16 md:grid-cols-4 md:gap-8">
-          {/* The rule the stops sit on */}
-          <span
-            aria-hidden
-            className="absolute top-5 right-0 left-0 hidden h-px bg-c-ink/10 md:block"
-          />
+        {/* The rule the stops sit on is drawn by the list's ::before (a span cannot sit inside an ol) */}
+        <ol className="relative mt-14 grid gap-10 before:absolute before:inset-x-0 before:top-5 before:hidden before:h-px before:bg-c-ink/10 sm:mt-16 md:grid-cols-4 md:gap-8 md:before:block">
           {PHASES.map((phase, i) => (
             <motion.li
               key={phase.title}

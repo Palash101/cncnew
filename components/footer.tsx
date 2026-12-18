@@ -188,7 +188,7 @@ function LinkColumn({
           />
         </button>
       )}
-      <h4 className={cn(columnHead, foldOnPhone && "hidden sm:flex")}>
+      <h3 className={cn(columnHead, foldOnPhone && "hidden sm:flex")}>
         {title}
         <span
           className={cn(
@@ -198,7 +198,7 @@ function LinkColumn({
         >
           {pad(count)}
         </span>
-      </h4>
+      </h3>
 
       <div
         id={panelId}
@@ -265,7 +265,7 @@ export default function Footer() {
               >
                 <div>
                   <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-sky-300 uppercase">
-                    <Sparkles className="h-3.5 w-3.5" />
+                    <Sparkles aria-hidden className="h-3.5 w-3.5" />
                     Ready to Start Your Next Project?
                   </p>
                   <h3 className="mt-5 text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.25rem]">
@@ -289,7 +289,7 @@ export default function Footer() {
                     className="flex w-full flex-col gap-2 rounded-2xl border border-white/12 bg-white/[0.04] p-2 transition-[border-color,box-shadow] duration-300 focus-within:border-sky-400/60 focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-highlight)_16%,transparent)] sm:flex-row"
                   >
                     <div className="relative w-full sm:flex-1">
-                      <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                      <Mail aria-hidden className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type="email"
                         placeholder="Your work email"
@@ -302,7 +302,7 @@ export default function Footer() {
                       className="group inline-flex h-13 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-7 text-[15px] font-semibold text-c-ink transition-colors duration-300 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       Get Started
-                      <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                      <Send aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
                     </button>
                   </form>
                   <p className="mt-3 flex items-center gap-2 pl-1 text-[13px] text-slate-400">

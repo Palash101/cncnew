@@ -17,7 +17,6 @@ import {
 import { motion, MotionConfig } from "motion/react";
 import { MoreWork, WorkBreadcrumb } from "@/components/our-work/shared";
 import { projectsData } from "@/components/projects-showcase";
-import { AI_SERVICE } from "@/components/services/shared";
 import { Mark } from "@/components/tech-marks";
 import { HeroParticles } from "@/components/ui/hero-particles";
 import {
@@ -37,6 +36,9 @@ import {
 } from "@/components/ui/section";
 import { useQuoteModal } from "@/context/quote-modal-context";
 import { cn } from "@/lib/utils";
+
+// Quote form preset: the project sits in the cloud category
+const SERVICE = "Cloud & DevOps Infrastructure";
 
 /* ───────────────────────── Content ───────────────────────── */
 
@@ -189,7 +191,7 @@ function Hero() {
             >
               <button
                 type="button"
-                onClick={() => openQuoteModal(AI_SERVICE)}
+                onClick={() => openQuoteModal(SERVICE)}
                 className="group inline-flex h-13 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-7 text-base font-semibold whitespace-nowrap text-c-ink shadow-[0_12px_40px_-12px_color-mix(in_srgb,var(--c-highlight)_70%,transparent)] transition-colors duration-300 hover:bg-c-wash-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Plan a healthcare platform
@@ -637,7 +639,7 @@ function Closing() {
           </div>
           <button
             type="button"
-            onClick={() => openQuoteModal(AI_SERVICE)}
+            onClick={() => openQuoteModal(SERVICE)}
             className="group inline-flex h-13 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-7 text-base font-semibold whitespace-nowrap text-c-ink transition-colors duration-300 hover:bg-c-wash-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Talk to us

@@ -82,7 +82,7 @@ const STACK_ROLES: Record<
     icon: Code2,
   },
   TypeScript: {
-    role: "Typed code on both sides, so data shapes stay consistent end to end.",
+    role: "Typed code for the trading screens, so data shapes stay consistent.",
     icon: Code2,
   },
   "Tailwind CSS": {
@@ -557,8 +557,8 @@ function Stack() {
               {...reveal(2)}
               className={cn(descriptionClass("light"), "mt-6")}
             >
-              TypeScript runs through the whole platform, from the server
-              holding the live connections to the screens traders use.
+              TypeScript and Next.js on the screens traders use, Node.js on the
+              server holding the live connections.
             </motion.p>
           </div>
 

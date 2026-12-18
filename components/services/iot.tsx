@@ -254,15 +254,6 @@ function DeviceMap() {
       aria-hidden
       className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 bg-c-deep-900 select-none lg:mr-0"
     >
-      <figcaption className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-xs text-slate-400">
-        <span className={cn(monoLabel, "uppercase")}>
-          Your operations, one map
-        </span>
-        <span className="font-mono">
-          <span className="text-sky-200">{DEVICES.length}</span> devices
-        </span>
-      </figcaption>
-
       <div className="relative aspect-[5/4]">
         <svg
           viewBox="0 0 100 100"

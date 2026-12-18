@@ -475,8 +475,8 @@ function Stack() {
               {...reveal(2)}
               className={cn(descriptionClass("dark"), "mt-6")}
             >
-              Everything is written with the tools Odoo itself uses, so the
-              suite stays upgradeable and any Odoo developer can pick it up.
+              Everything is written with the tools Odoo itself uses: Python,
+              PostgreSQL and the OWL framework.
             </motion.p>
           </div>
 

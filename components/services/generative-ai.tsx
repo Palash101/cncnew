@@ -332,11 +332,6 @@ function KnowledgeFlow() {
           <span className={cn(monoLabel, "text-sky-300 uppercase")}>
             Answer
           </span>
-          <span className="mt-3 block space-y-2">
-            <span className="block h-1.5 w-full rounded-full bg-white/25" />
-            <span className="block h-1.5 w-[86%] rounded-full bg-white/25" />
-            <span className="block h-1.5 w-[64%] rounded-full bg-white/25" />
-          </span>
           <span className="mt-3 flex flex-wrap gap-1.5">
             {["Policies", "Wiki"].map((s) => (
               <span

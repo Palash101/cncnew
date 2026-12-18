@@ -30,7 +30,9 @@ export function HeroParticles({
     const behindText =
       quiet === "left"
         ? x < 50 && y > 25 && y < 70
-        : quiet === "center"
+        : quiet === "right"
+          ? x > 50 && y > 25 && y < 70
+          : quiet === "center"
           ? x > 22 && x < 78 && y > 12 && y < 62
           : false;
     return {

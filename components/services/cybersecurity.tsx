@@ -240,7 +240,7 @@ function DefenseLayers() {
               <rect
                 x={layer.inset + 28}
                 y={layer.inset - 11}
-                width={layer.label.length * 7.4 + 22}
+                width={Math.round(layer.label.length * 7.4 + 22)}
                 height="22"
                 rx="11"
                 className="fill-c-night stroke-sky-300/40"

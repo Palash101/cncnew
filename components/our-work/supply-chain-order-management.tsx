@@ -440,8 +440,8 @@ function WhatItAutomates() {
             {...reveal(2)}
             className={cn(descriptionClass("light"), "mt-6")}
           >
-            The module automates the two tasks that used to need someone
-            watching: raising purchase orders and raising stock alerts.
+            The module automates two tasks: raising purchase orders and
+            raising stock alerts.
           </motion.p>
         </div>
 
@@ -578,8 +578,8 @@ function HowItFits() {
 function AtScale() {
   const rows = [
     { value: `${FIGURE}`, unit: "orders a day" },
-    { value: `${PER_HOUR.toLocaleString("en-US")}+`, unit: "orders an hour" },
-    { value: `${PER_MINUTE}+`, unit: "orders a minute" },
+    { value: `${PER_HOUR.toLocaleString("en-US")}+`, unit: "orders an hour, on average" },
+    { value: `${PER_MINUTE}+`, unit: "orders a minute, on average" },
   ];
 
   return (
@@ -607,8 +607,8 @@ function AtScale() {
               className={cn(descriptionClass("light"), "mt-6")}
             >
               At this volume, raising orders and watching stock by hand would
-              not keep up. Spread across a day, it works out to more than{" "}
-              {PER_MINUTE} orders every minute, around the clock.
+              not keep up. Averaged across a day, it works out to more than{" "}
+              {PER_MINUTE} orders a minute.
             </motion.p>
           </div>
 

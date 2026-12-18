@@ -174,13 +174,12 @@ export default function AboutSection() {
                 eyebrow="Who We Are"
                 title={
                   <>
-                    A Digital Engineering Firm for <Highlight tone="light">Modern Enterprises</Highlight>
+                    One Team for <Highlight tone="light">AI, ERP, Web, Mobile and Cloud</Highlight>
                   </>
                 }
               />
               <motion.p {...reveal(2)} className={cn(descriptionClass("light"), "mt-6")}>
-                Craft and Code has spent more than 12 years turning complex infrastructure into products people find
-                easy to use.
+                We turn complex infrastructure into products people find easy to use.
               </motion.p>
               <motion.p {...reveal(3)} className={cn(descriptionClass("light"), "mt-5")}>
                 We work with organizations around the world to modernize their systems and keep them running
@@ -197,12 +196,12 @@ export default function AboutSection() {
                 >
                   <IconTile icon={item.icon} tone="light" />
                   <div className="min-w-0">
-                    <p className="flex items-center gap-3">
+                    <h3 className="flex items-center gap-3">
                       <span className={cn(monoLabel, "font-semibold text-c-brand")}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="text-lg font-semibold tracking-[-0.02em]">{item.title}</span>
-                    </p>
+                    </h3>
                     <p className="mt-1.5 text-base leading-7 text-slate-600">{item.description}</p>
                   </div>
                 </motion.li>

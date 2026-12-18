@@ -37,7 +37,7 @@ const DESTINATIONS: {
   {
     href: "/services",
     label: "Services",
-    note: "AI, ERP, web, mobile and cloud",
+    note: "AI, cloud, data, security and IoT",
     icon: Code2,
   },
   {
@@ -47,7 +47,7 @@ const DESTINATIONS: {
     icon: Briefcase,
   },
   {
-    href: "/#technology",
+    href: "/technology",
     label: "Technology",
     note: "The stack we build with",
     icon: Cpu,

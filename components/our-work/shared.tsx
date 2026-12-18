@@ -168,12 +168,12 @@ export function MoreWork({
     >
       <TopHairline tone="light" />
       <Container>
-        <motion.p
+        <motion.h2
           {...reveal(0)}
           className={cn(monoLabel, "text-slate-500 uppercase")}
         >
           More of our work
-        </motion.p>
+        </motion.h2>
         <ul className="mt-6 grid divide-y divide-c-ink/10 border-y border-c-ink/10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {links.map(({ href, label, description, icon: Icon, kind }, i) => (
             <motion.li key={href} {...reveal(i)}>

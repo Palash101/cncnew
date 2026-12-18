@@ -248,7 +248,7 @@ function Hero() {
         className="pointer-events-none absolute top-1/2 right-[-10%] -z-10 h-[44rem] w-[44rem] -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_40%,transparent),transparent)]"
       />
 
-      <HeroParticles seed={4} />
+      <HeroParticles seed={4} count={20} />
 
       <Container>
         <ServiceBreadcrumb current="Computer Vision" />
@@ -320,18 +320,6 @@ function CameraView() {
       aria-hidden
       className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 bg-c-deep-900 shadow-[0_30px_70px_-35px_color-mix(in_srgb,var(--c-glow)_55%,transparent)] select-none lg:mr-0"
     >
-      {/* Header strip */}
-      <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 font-mono text-[11px] text-slate-400">
-        <span className="inline-flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
-          Line 2 · Camera 1
-        </span>
-        <span>
-          <span className="text-slate-200">5</span> checked ·{" "}
-          <span className="text-amber-300">1</span> flagged
-        </span>
-      </div>
-
       <div className="relative">
         <svg viewBox="0 0 640 360" className="block w-full">
           <defs>
@@ -568,11 +556,8 @@ function Steps() {
           }
         />
 
-        <ol className="relative mx-auto mt-14 max-w-4xl sm:mt-16">
-          <span
-            aria-hidden
-            className="absolute top-0 bottom-0 left-4 w-px bg-c-brand/25 md:left-1/2"
-          />
+        {/* The centre line is the list's ::before (a span cannot sit inside an ol) */}
+        <ol className="relative mx-auto mt-14 max-w-4xl before:absolute before:inset-y-0 before:left-4 before:w-px before:bg-c-brand/25 sm:mt-16 md:before:left-1/2">
           {STEPS.map((step, i) => {
             const right = i % 2 === 1;
             return (

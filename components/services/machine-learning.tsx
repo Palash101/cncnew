@@ -264,7 +264,7 @@ function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-c-panel" />
       </div>
 
-      <HeroParticles seed={3} />
+      <HeroParticles seed={3} count={20} quiet="right" />
 
       <Container>
         <ServiceBreadcrumb current="Machine Learning" />
@@ -333,7 +333,7 @@ function RetrainChart() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, ease: EASE, delay: 0.3 }}
       aria-hidden
-      className="w-full select-none lg:order-first"
+      className="mx-auto w-full max-w-[34rem] select-none lg:order-first lg:ml-0"
     >
       <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-slate-400">
         <span className={cn(monoLabel, "uppercase")}>Weekly demand</span>
