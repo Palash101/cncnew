@@ -1,7 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Bot, BrainCircuit, ChevronRight, Cpu, Sparkles, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bot,
+  BrainCircuit,
+  ChevronRight,
+  Cloud,
+  Cpu,
+  Database,
+  Eye,
+  ShieldCheck,
+  Sparkles,
+  Wifi,
+  type LucideIcon,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { Container, TopHairline, monoLabel, reveal } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
@@ -40,6 +53,35 @@ const AI_PRACTICE: ServiceLink[] = [
   },
 ];
 
+const FOUNDATIONS: ServiceLink[] = [
+  {
+    href: "/services/machine-learning",
+    label: "Machine Learning",
+    description: "Production models that adapt as data changes",
+    icon: Cpu,
+  },
+  {
+    href: "/services/computer-vision",
+    label: "Computer Vision",
+    description: "Automated inspection and visual analysis",
+    icon: Eye,
+  },
+  { href: "/services/cloud", label: "Cloud", description: "Secure, resilient infrastructure that scales", icon: Cloud },
+  {
+    href: "/services/data-science-analytics",
+    label: "Data Science and Analytics",
+    description: "Data foundations your teams can rely on",
+    icon: Database,
+  },
+  {
+    href: "/services/cybersecurity",
+    label: "Cybersecurity",
+    description: "Security designed in from the first decision",
+    icon: ShieldCheck,
+  },
+  { href: "/services/iot", label: "IoT", description: "Connected devices with data you can use", icon: Wifi },
+];
+
 /** Home / Services / <page>, for the dark hero of a service page */
 export function ServiceBreadcrumb({ current, className }: { current: string; className?: string }) {
   return (
@@ -65,16 +107,20 @@ export function ServiceBreadcrumb({ current, className }: { current: string; cla
   );
 }
 
-/** Closing strip: the other pages of the AI practice (the current one left out) */
+/**
+ * Closing strip: three more pages from the same group as the current page (AI practice or
+ * engineering foundations), the current one left out.
+ */
 export function RelatedServices({ current }: { current: string }) {
-  const links = AI_PRACTICE.filter((s) => s.href !== current).slice(0, 3);
+  const foundations = FOUNDATIONS.some((s) => s.href === current);
+  const links = (foundations ? FOUNDATIONS : AI_PRACTICE).filter((s) => s.href !== current).slice(0, 3);
 
   return (
     <section data-header="light" className="relative w-full bg-white py-16 text-c-ink sm:py-20">
       <TopHairline tone="light" />
       <Container>
         <motion.p {...reveal(0)} className={cn(monoLabel, "text-slate-500 uppercase")}>
-          More from the AI practice
+          {foundations ? "More engineering foundations" : "More from the AI practice"}
         </motion.p>
         <ul className="mt-6 grid divide-y divide-c-ink/10 border-y border-c-ink/10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {links.map(({ href, label, description, icon: Icon }, i) => (
