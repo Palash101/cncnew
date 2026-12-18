@@ -5,7 +5,6 @@ import {
   ArrowRight,
   AudioLines,
   Languages,
-  Sparkles,
   Timer,
   Video,
   type LucideIcon,
@@ -13,7 +12,7 @@ import {
 import { motion, MotionConfig } from "motion/react";
 import { aiCapabilities } from "@/components/ai-section";
 import { MoreWork, WorkBreadcrumb } from "@/components/our-work/shared";
-import { AI_SERVICE } from "@/components/services/shared";
+import { AI_SERVICE, serviceLink } from "@/components/services/shared";
 import { HeroParticles } from "@/components/ui/hero-particles";
 import {
   Container,
@@ -78,7 +77,7 @@ function Hero() {
         <div className="absolute -top-40 left-1/2 h-[28rem] w-[50rem] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_16%,transparent),transparent)]" />
       </div>
 
-      <HeroParticles seed={12} quiet="center" />
+      <HeroParticles seed={12} count={18} quiet="center" />
 
       <Container>
         <WorkBreadcrumb current={WORK.title} className="flex justify-center" />
@@ -465,12 +464,7 @@ export default function VoiceAiAgentPage() {
       <Closing />
       <MoreWork
         current={`/our-work/${SLUG}`}
-        service={{
-          href: "/services/generative-ai",
-          label: "Generative AI",
-          description: "Private models, chatbots and knowledge tools",
-          icon: Sparkles,
-        }}
+        service={serviceLink("/services/generative-ai")}
       />
     </MotionConfig>
   );

@@ -364,8 +364,8 @@ function Builds() {
             eyebrow="What We Build"
             title={
               <>
-                Generative AI,{" "}
-                <Highlight tone="light">Built for Your Business</Highlight>
+                Built on{" "}
+                <Highlight tone="light">Your Own Data</Highlight>
               </>
             }
           />

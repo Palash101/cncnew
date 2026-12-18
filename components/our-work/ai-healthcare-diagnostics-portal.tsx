@@ -6,7 +6,6 @@ import {
   ArrowRight,
   CalendarClock,
   Code2,
-  Eye,
   FileHeart,
   KeyRound,
   ScanLine,
@@ -15,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { motion, MotionConfig } from "motion/react";
+import { serviceLink } from "@/components/services/shared";
 import { MoreWork, WorkBreadcrumb } from "@/components/our-work/shared";
 import { projectsData } from "@/components/projects-showcase";
 import { Mark } from "@/components/tech-marks";
@@ -664,12 +664,7 @@ export default function AiHealthcareDiagnosticsPortalPage() {
       <Closing />
       <MoreWork
         current={`/our-work/${SLUG}`}
-        service={{
-          href: "/services/computer-vision",
-          label: "Computer Vision",
-          description: "Automated inspection and visual analysis",
-          icon: Eye,
-        }}
+        service={serviceLink("/services/computer-vision")}
       />
     </MotionConfig>
   );

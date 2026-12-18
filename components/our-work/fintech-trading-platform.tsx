@@ -113,7 +113,7 @@ function Hero() {
         <div className="absolute bottom-[-12%] left-1/2 h-[20rem] w-[80rem] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_16%,transparent),transparent)]" />
       </div>
 
-      <HeroParticles seed={14} />
+      <HeroParticles seed={14} count={18} />
 
       <Container>
         <WorkBreadcrumb current={WORK.title} />

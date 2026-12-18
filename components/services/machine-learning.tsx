@@ -647,7 +647,7 @@ function Industries() {
               {...revealHeading(1)}
               className={cn(headingClass("dark"), "mt-6")}
             >
-              Machine Learning <Highlight>Across Industries</Highlight>
+              Where Models <Highlight>Earn Their Keep</Highlight>
             </motion.h2>
           </div>
 

@@ -118,6 +118,13 @@ export const SERVICE_GROUPS: {
   { id: "foundations", title: "Engineering Foundations", items: FOUNDATIONS },
 ];
 
+/** One service's link (label, description, icon) by its href, so other pages never copy it */
+export function serviceLink(href: string): ServiceLink {
+  const link = [...AI_PRACTICE, ...FOUNDATIONS].find((s) => s.href === href);
+  if (!link) throw new Error(`Unknown service link: ${href}`);
+  return link;
+}
+
 /** Home / Services / <page>, for the dark hero of a service page */
 export function ServiceBreadcrumb({
   current,

@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
 import OmnichannelEcommercePlatformPage from "@/components/our-work/omnichannel-ecommerce-platform";
 
-export const metadata: Metadata = {
+const PAGE = {
   title: "Omnichannel E-Commerce Platform",
   description:
-    "A headless e-commerce storefront with inventory management, custom payment gateways and localized multi-language checkout, built with Next.js and GraphQL for a 3x checkout conversion rate.",
-  alternates: { canonical: "/our-work/omnichannel-ecommerce-platform" },
+    "A headless Next.js and GraphQL storefront with inventory management, custom payment gateways and multi-language checkout, for a 3x checkout conversion rate.",
+  path: "/our-work/omnichannel-ecommerce-platform",
 };
+
+export const metadata: Metadata = pageMetadata(PAGE);
 
 export default function Page() {
   return (
     <main>
+      <PageJsonLd {...PAGE} />
       <OmnichannelEcommercePlatformPage />
     </main>
   );

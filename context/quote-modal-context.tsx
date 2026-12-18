@@ -4,9 +4,11 @@ import React, { createContext, useContext, useState } from "react";
 
 interface QuoteModalContextType {
   isOpen: boolean;
-  openQuoteModal: (initialService?: string) => void;
+  /** initialEmail: prefill from a form that already asked for it (the footer) */
+  openQuoteModal: (initialService?: string, initialEmail?: string) => void;
   closeQuoteModal: () => void;
   selectedService: string;
+  initialEmail: string;
 }
 
 const QuoteModalContext = createContext<QuoteModalContextType>({
@@ -14,14 +16,17 @@ const QuoteModalContext = createContext<QuoteModalContextType>({
   openQuoteModal: () => {},
   closeQuoteModal: () => {},
   selectedService: "",
+  initialEmail: "",
 });
 
 export const QuoteModalProvider = ({ children }: { children: React.ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
+  const [initialEmail, setInitialEmail] = useState("");
 
-  const openQuoteModal = (initialService = "") => {
+  const openQuoteModal = (initialService = "", email = "") => {
     setSelectedService(initialService);
+    setInitialEmail(email);
     setIsOpen(true);
   };
 
@@ -31,7 +36,7 @@ export const QuoteModalProvider = ({ children }: { children: React.ReactNode }) 
 
   return (
     <QuoteModalContext.Provider
-      value={{ isOpen, openQuoteModal, closeQuoteModal, selectedService }}
+      value={{ isOpen, openQuoteModal, closeQuoteModal, selectedService, initialEmail }}
     >
       {children}
     </QuoteModalContext.Provider>

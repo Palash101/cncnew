@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import JsonLd from "@/components/json-ld";
+import { ogImage, SITE_NAME, SITE_URL } from "@/lib/seo";
 import SmoothScroll from "@/components/smooth-scroll";
 import ThemePreview from "@/components/theme-preview/theme-preview"; // TEMPORARY: colour testing
 import ThemeScript from "@/components/theme-preview/theme-script"; // TEMPORARY: colour testing
@@ -20,30 +21,23 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.craftandcode.in";
+const HOME_TITLE = "Craft and Code | AI, ERP, Web and Cloud Software Development";
+const HOME_DESCRIPTION =
+  "We design and build AI, Odoo and ERPNext, web, mobile and cloud software that helps ambitious brands grow, backed by more than 12 years of engineering.";
+const HOME_IMAGE = ogImage("Software that helps ambitious brands grow");
 
+// Pages override title, description, canonical, openGraph and twitter through pageMetadata()
+// in lib/seo.ts; these values are the home page's own (and the fallback for the 404 page).
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Craft and Code | Enterprise Software Development Company",
-    template: "%s | Craft and Code",
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Craft and Code is a premier enterprise software development agency in Bangalore, India. We engineer scalable digital products, cloud platforms, and custom software solutions for global leaders.",
-  keywords: [
-    "Craft and Code",
-    "Software Development Company",
-    "Enterprise Software Solutions",
-    "Custom Software Development Bangalore",
-    "Full-Stack Web Development",
-    "Digital Product Engineering",
-    "Odoo ERP Customization",
-    "ERPNext Development",
-    "Cloud DevOps Engineering",
-  ],
-  authors: [{ name: "Craft and Code", url: siteUrl }],
-  creator: "Craft and Code",
-  publisher: "Craft and Code",
+  description: HOME_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   alternates: {
     canonical: "/",
   },
@@ -59,28 +53,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Craft and Code | Enterprise Software Development Company",
-    description:
-      "Architecting high-impact digital products, cloud platforms, and enterprise software solutions.",
-    url: siteUrl,
-    siteName: "Craft and Code",
-    locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/craft%20and%20code%20logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Craft and Code Enterprise Software Engineering",
-      },
-    ],
+    siteName: SITE_NAME,
+    locale: "en_US",
+    url: "/",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [HOME_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Craft and Code | Enterprise Software Engineering",
-    description:
-      "Driving business growth with scalable enterprise-grade software solutions.",
-    images: ["/craft%20and%20code%20logo.png"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [HOME_IMAGE.url],
   },
 };
 

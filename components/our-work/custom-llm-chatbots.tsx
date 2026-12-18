@@ -14,7 +14,7 @@ import {
 import { motion, MotionConfig } from "motion/react";
 import { aiCapabilities } from "@/components/ai-section";
 import { MoreWork, WorkBreadcrumb } from "@/components/our-work/shared";
-import { AI_SERVICE } from "@/components/services/shared";
+import { AI_SERVICE, serviceLink } from "@/components/services/shared";
 import {
   Container,
   EASE,
@@ -642,12 +642,7 @@ export default function CustomLlmChatbotsPage() {
       <WhereItLives />
       <MoreWork
         current={`/our-work/${SLUG}`}
-        service={{
-          href: "/services/generative-ai",
-          label: "Generative AI",
-          description: "Private models, chatbots and knowledge tools",
-          icon: Sparkles,
-        }}
+        service={serviceLink("/services/generative-ai")}
       />
     </MotionConfig>
   );

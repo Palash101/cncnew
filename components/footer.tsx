@@ -284,7 +284,9 @@ export default function Footer() {
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
-                      openQuoteModal();
+                      // Carry the typed email into the popup instead of dropping it
+                      const email = new FormData(e.currentTarget).get("email");
+                      openQuoteModal("", typeof email === "string" ? email.trim() : "");
                     }}
                     className="flex w-full flex-col gap-2 rounded-2xl border border-white/12 bg-white/[0.04] p-2 transition-[border-color,box-shadow] duration-300 focus-within:border-sky-400/60 focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-highlight)_16%,transparent)] sm:flex-row"
                   >
@@ -292,6 +294,8 @@ export default function Footer() {
                       <Mail aria-hidden className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type="email"
+                        name="email"
+                        autoComplete="email"
                         placeholder="Your work email"
                         aria-label="Work email address"
                         className="h-13 w-full rounded-xl bg-transparent pr-4 pl-11 text-[15px] text-white placeholder-slate-400 focus:outline-none"

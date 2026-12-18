@@ -64,10 +64,13 @@ export default function HeroSection() {
       </div>
 
       <h1 className="animate-hero-rise mt-[var(--gap)] text-[clamp(1.5rem,min(8.4vw,12.5svh),6.75rem)] leading-[1.06] font-bold tracking-[-0.04em] [animation-delay:90ms]">
-        <span className="block whitespace-nowrap">Transforming Ideas into</span>
+        {/* What search engines and screen readers get; the animated lines below are visual only */}
+        <span className="sr-only">Craft and Code: AI, ERP, Web, Mobile and Cloud Software Development. </span>
+        <span aria-hidden className="block whitespace-nowrap">Transforming Ideas into</span>
         {/* Rotating second line (React Bits RotatingText) */}
         <RotatingText
           texts={WORDS}
+          srText={false}
           auto={!reduceMotion && !covered}
           rotationInterval={3200}
           staggerDuration={0.025}

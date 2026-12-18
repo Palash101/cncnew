@@ -20,6 +20,8 @@ export interface RotatingTextProps
   staggerFrom?: 'first' | 'last' | 'center' | number;
   loop?: boolean;
   auto?: boolean;
+  /** Local change: set false when the parent already gives screen readers (and search engines) the text */
+  srText?: boolean;
   splitBy?: 'characters' | 'words';
   onNext?: (index: number) => void;
   mainClassName?: string;
@@ -48,6 +50,7 @@ export default function RotatingText({
   staggerFrom = 'first',
   loop = true,
   auto = true,
+  srText = true,
   splitBy = 'characters',
   onNext,
   mainClassName,
@@ -88,7 +91,7 @@ export default function RotatingText({
 
   return (
     <motion.span className={cn('relative flex flex-wrap whitespace-pre-wrap', mainClassName)} {...rest} layout transition={transition}>
-      <span className="sr-only">{texts[currentTextIndex]}</span>
+      {srText && <span className="sr-only">{texts[currentTextIndex]}</span>}
       <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
         <motion.span key={currentTextIndex} layout aria-hidden="true" className="relative flex flex-wrap whitespace-pre-wrap">
           {elements.map((wordObj, wordIndex, array) => {

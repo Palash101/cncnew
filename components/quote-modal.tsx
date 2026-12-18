@@ -18,7 +18,7 @@ import { useQuoteModal } from "@/context/quote-modal-context";
 import { BUDGET_RANGES, SERVICES } from "@/lib/inquiry";
 
 export default function QuoteModal() {
-  const { isOpen, closeQuoteModal, selectedService } = useQuoteModal();
+  const { isOpen, closeQuoteModal, selectedService, initialEmail } = useQuoteModal();
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -33,11 +33,19 @@ export default function QuoteModal() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  useEffect(() => {
-    if (selectedService) {
-      setFormData((prev) => ({ ...prev, service: selectedService }));
+  // Each time the popup opens, apply the preset service and any email typed elsewhere.
+  // Done while rendering (React's "adjust state when a prop changes" pattern), not in an effect.
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) {
+      setFormData((prev) => ({
+        ...prev,
+        service: selectedService || prev.service,
+        email: initialEmail || prev.email,
+      }));
     }
-  }, [selectedService]);
+  }
 
   // Lock page scroll (native + Lenis smooth scroll) when modal is open
   const lenis = useLenis();
@@ -166,7 +174,7 @@ export default function QuoteModal() {
                     Inquiry Submitted Successfully!
                   </h4>
                   <p className="mt-2 text-sm text-slate-600 max-w-md leading-relaxed">
-                    Thank you, <span className="font-semibold text-slate-800">{formData.fullName}</span>. We've received your project details and sent a confirmation email to <span className="font-semibold text-slate-800">{formData.email}</span>.
+                    Thank you, <span className="font-semibold text-slate-800">{formData.fullName}</span>. We&apos;ve received your project details and sent a confirmation email to <span className="font-semibold text-slate-800">{formData.email}</span>.
                   </p>
                   <button
                     onClick={handleReset}
