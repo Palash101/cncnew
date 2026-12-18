@@ -3,19 +3,31 @@
 We fix these one at a time, top to bottom. When an item is done and checked, delete it from this list.
 Items marked **Needs from you** cannot be fixed until the owner supplies the fact or decision.
 
-SEO rating now: about **8 / 10** (was 6.5 at the first audit, 2026-12-18)
+SEO rating now: about **8.5 / 10** (was 6.5 at the first audit, 2026-12-18)
+
+Lighthouse, production build, mobile (2026-12-18):
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Home `/` | 68 | 100 | 100 | 100 |
+| `/services/cloud` | 81 | 100 | 100 | 100 |
 
 ---
 
-## Urgent
+## P. Speed (found by the Lighthouse run)
 
-- [ ] **G1. The quote popup does not send anything.** `components/quote-modal.tsx:80` waits 1.2 s,
-  then shows "We've received your project details and sent a confirmation email", but nothing is
-  sent anywhere. Every lead from the "Get a quote" buttons (on almost every page) is lost, and the
-  message tells visitors something untrue. The contact page form opens the visitor's email app
-  instead, so it does work.
-  **Needs from you:** where should messages go? Options: an email service (Resend, Formspree,
-  EmailJS), your own API, or the same email-app approach as the contact page.
+- [ ] **P1. Hero text waits for JavaScript before it appears.** On `/services/cloud` the largest
+  element is the hero paragraph, delayed about 1.5 s (LCP 4.7 s). Every inner page's hero uses the
+  `reveal()` fade from `components/ui/section.tsx`, which starts at opacity 0 until the page's
+  JavaScript runs. Fix: do the one-time hero fade with CSS (like the home page's
+  `animate-hero-rise`) so the text paints with the HTML. Changes how every hero animates in, so
+  check one page first.
+- [ ] **P2. Home page blocks the main thread for about 1.2 s** (Total Blocking Time 1,230 ms, one
+  script chunk takes 2.5 s to run). Likely the animated WebGL hero (`components/hero-background.tsx`)
+  and the temporary colour picker (B2). Fix: start the WebGL background after the page is
+  interactive, and remove the picker once colours are final.
+- [ ] **P3. Smaller:** about 95-126 KB of unused JavaScript per page, and three CSS files
+  block the first paint (about 0.6 s). Look again after P1 and P2.
 
 ## A. SEO: high priority
 
@@ -40,9 +52,6 @@ SEO rating now: about **8 / 10** (was 6.5 at the first audit, 2026-12-18)
 
 ## C. SEO: low priority
 
-- [ ] **C4. Speed not measured.** Needs a production build (`npm run build && npm start`) and a
-  Lighthouse run on the home page and one service page. Building while the dev server is running
-  would clash over the `.next` folder, so stop the dev server first.
 - [ ] **C5. No articles or guides.** Service pages can only rank for a few searches; articles on
   topics like "Odoo 18 customization" or "RAG chatbot for internal documents" bring steady traffic.
   Content decision for the owner.
@@ -60,9 +69,6 @@ SEO rating now: about **8 / 10** (was 6.5 at the first audit, 2026-12-18)
   sync", "Stripe… alongside the custom gateways"). Confirm these are accurate.
 - [ ] **D5. Supply chain quote preset** is "Odoo 18 ERP Customization" for an Odoo 17 project;
   `lib/inquiry.ts` has no Odoo 17 option. Keep, or add a general "Odoo ERP" option?
-- [ ] **D6. Footer call to action copy** ("Let's Build Something Extraordinary Together",
-  "high-performance…", "enterprises worldwide") reads like generic agency copy. Rewrite?
-
 ## E. Design: against the page rules
 
 - [ ] **E1. Same hero layout repeated.** 4 of 5 AI service heroes and 6 of 9 project heroes are
@@ -74,13 +80,3 @@ SEO rating now: about **8 / 10** (was 6.5 at the first audit, 2026-12-18)
   **Needs from you:** narrow them, or keep them as accepted exceptions?
 - [ ] **E5. Project pages share one section order** (what we built, dark explainer, pale stack,
   closing, more work) with the stack drawn the same way each time.
-
-## F. Code quality
-
-- [ ] **F1. Navbar menus are hand-written** (`components/navbar.tsx:97-250`) instead of built from
-  `SERVICE_GROUPS` and `WORK_INDEX`, so they can drift out of sync with the pages.
-- [ ] **F5. Data Science quote preset** is "AI & Machine Learning Solutions". Decide whether
-  "Other / Consulting" fits better.
-- [ ] **F6. Cybersecurity hero mark** draws about 25 px past its box on phones
-  (`components/services/cybersecurity.tsx:265`). Minor; it lands inside the page padding, and moving
-  it would knock the "Your data" box out of line with the rings.

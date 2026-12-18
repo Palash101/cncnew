@@ -2,36 +2,18 @@
 
 import { useId, useState } from "react";
 import { ArrowLeft, Check, ChevronDown, Copy, MailCheck, Send } from "lucide-react";
-import { BUDGET_RANGES, CONTACT_EMAIL, SERVICES } from "@/lib/inquiry";
+import { BUDGET_RANGES, CONTACT_EMAIL, SERVICES, inquiryMailto, inquiryText, type Inquiry } from "@/lib/inquiry";
 import { cn } from "@/lib/utils";
 
-const EMPTY = { fullName: "", email: "", phone: "", company: "", service: SERVICES[0], budget: "", message: "" };
-type Inquiry = typeof EMPTY;
+const EMPTY: Inquiry = { fullName: "", email: "", phone: "", company: "", service: SERVICES[0], budget: "", message: "" };
 
 const labelClass = "mb-2 block text-sm font-semibold text-c-ink";
 const fieldClass =
   "h-12 w-full rounded-xl border border-slate-300 bg-c-wash-25 px-4 text-[15px] text-c-ink placeholder-slate-400 transition-colors focus:border-c-brand focus:bg-white focus:ring-4 focus:ring-c-brand/15 focus:outline-none";
 
-/** The inquiry as plain text, ready for an email */
-function toMessage(data: Inquiry) {
-  return [
-    `Name: ${data.fullName}`,
-    `Email: ${data.email}`,
-    data.phone && `Phone: ${data.phone}`,
-    data.company && `Company: ${data.company}`,
-    `Service: ${data.service}`,
-    data.budget && `Budget: ${data.budget}`,
-  ]
-    .filter(Boolean)
-    .concat("", data.message)
-    .join("\r\n");
-}
-
 /**
  * Project inquiry form.
- * There is no mail server behind the site yet, so sending opens the visitor's own email app
- * with the message already written and addressed to us. To send from the site instead,
- * replace the body of `send` with a request to an API route.
+ * Sending works as described at `inquiryMailto` in lib/inquiry.ts (shared with the quote popup).
  */
 export default function ContactForm() {
   const id = useId();
@@ -42,9 +24,7 @@ export default function ContactForm() {
   const set = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `Project inquiry from ${data.fullName}`,
-  )}&body=${encodeURIComponent(toMessage(data))}`;
+  const mailto = inquiryMailto(data);
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +34,7 @@ export default function ContactForm() {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(toMessage(data));
+      await navigator.clipboard.writeText(inquiryText(data));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

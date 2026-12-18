@@ -42,7 +42,7 @@ const AI_SOLUTIONS: WorkLink[] = aiCapabilities.map((c) => ({
   kind: "AI Solution",
 }));
 
-// Same icons as the Our Work menu in the header
+// Icon per project (AI solutions bring their own from aiCapabilities)
 const PROJECT_ICONS: Record<string, LucideIcon> = {
   "enterprise-erp-crm-suite": Layers,
   "fintech-trading-platform": TrendingUp,
@@ -69,7 +69,23 @@ export type WorkEntry = {
   groupLabel: string;
   description: string;
   result: string; // the project metric, or the AI solution's focus
+  /** One short line for the header menu */
+  summary: string;
   icon: LucideIcon;
+};
+
+// Header menu lines, one per case study (shorter than the page descriptions)
+const SUMMARIES: Record<string, string> = {
+  "custom-llm-chatbots": "Private conversational AI on your own data",
+  "fine-tuning-rag": "Tuned open-source models with vector search",
+  "voice-ai-agent": "Real-time voice and audio translation",
+  "enterprise-erp-crm-suite": "Odoo 18 with accounting, inventory and sales",
+  "fintech-trading-platform": "Real-time web trading dashboard",
+  "smart-logistics-fleet-tracker":
+    "Mobile app for GPS fleet tracking and dispatch",
+  "ai-healthcare-diagnostics-portal": "HIPAA-compliant AI diagnostics platform",
+  "omnichannel-ecommerce-platform": "Headless storefront with custom payments",
+  "supply-chain-order-management": "Odoo module for purchase orders and stock",
 };
 
 export const WORK_INDEX: WorkEntry[] = [
@@ -80,6 +96,7 @@ export const WORK_INDEX: WorkEntry[] = [
     groupLabel: "AI Solution",
     description: c.description,
     result: c.subtitle,
+    summary: SUMMARIES[c.slug] ?? c.subtitle,
     icon: c.icon,
   })),
   ...projectsData.map((p) => ({
@@ -89,9 +106,25 @@ export const WORK_INDEX: WorkEntry[] = [
     groupLabel: p.categoryLabel,
     description: p.description,
     result: p.metrics ?? p.categoryLabel,
+    summary: SUMMARIES[p.slug] ?? p.categoryLabel,
     icon: PROJECT_ICONS[p.slug] ?? Layers,
   })),
 ];
+
+/** The two groups used by the header menu and the footer, so both list the same pages */
+export const WORK_GROUPS: { id: string; title: string; items: WorkEntry[] }[] =
+  [
+    {
+      id: "ai",
+      title: "AI Solutions",
+      items: WORK_INDEX.filter((w) => w.group === "ai"),
+    },
+    {
+      id: "projects",
+      title: "Featured Projects",
+      items: WORK_INDEX.filter((w) => w.group !== "ai"),
+    },
+  ];
 
 /** Home / Our Work / <project>, for the dark hero of a case-study page */
 export function WorkBreadcrumb({

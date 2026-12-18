@@ -5,26 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Activity,
   ArrowRight,
-  Bot,
-  BrainCircuit,
   ChevronDown,
-  Cloud,
-  Cpu,
-  Database,
-  Eye,
-  Layers,
   Menu,
-  Package,
-  ShieldCheck,
-  ShoppingCart,
-  Sparkles,
-  TrendingUp,
-  Truck,
-  Wifi,
   X,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -34,6 +18,8 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "motion/react";
+import { WORK_GROUPS } from "@/components/our-work/shared";
+import { SERVICE_GROUPS } from "@/components/services/shared";
 import { Mark } from "@/components/tech-marks"; // TECH_ORDER, techCategories: used by the commented-out Technology submenu
 import { cn } from "@/lib/utils";
 import { useQuoteModal } from "@/context/quote-modal-context";
@@ -93,79 +79,48 @@ const TECH_SECTIONS: NavSection[] = TECH_ORDER.flatMap((id) => {
 });
 */
 
+// Menu groups come from the same shared lists as the footer and the /services and /our-work
+// pages, so adding or renaming a page in one place updates every menu. Groups with more than
+// three pages take two columns of the popup.
+const toSection = (
+  title: string,
+  items: {
+    href: string;
+    label: string;
+    description: string;
+    icon: LucideIcon;
+  }[],
+): NavSection => ({
+  title,
+  columns: items.length > 3 ? 2 : 1,
+  items: items.map(({ href, label, description, icon }) => ({
+    href,
+    label,
+    description,
+    icon,
+  })),
+});
+
+const SERVICE_SECTIONS = SERVICE_GROUPS.map((g) => toSection(g.title, g.items));
+const WORK_SECTIONS = WORK_GROUPS.map((g) =>
+  toSection(
+    g.title,
+    g.items.map((w) => ({
+      href: w.href,
+      label: w.title,
+      description: w.summary,
+      icon: w.icon,
+    })),
+  ),
+);
+
 // Each link opens its own page. To give another link a popup, add `sections` to it.
 const NAV_LINKS: NavLink[] = [
   {
     href: "/services",
     label: "Services",
     note: "Not sure which service fits? Tell us about your project.",
-    sections: [
-      {
-        title: "AI Practice",
-        items: [
-          {
-            href: "/services/artificial-intelligence",
-            label: "Artificial Intelligence",
-            description: "AI built into the processes you already run",
-            icon: BrainCircuit,
-          },
-          {
-            href: "/services/generative-ai",
-            label: "Generative AI",
-            description: "Private models, chatbots and knowledge tools",
-            icon: Sparkles,
-          },
-          {
-            href: "/services/agentic-ai",
-            label: "Agentic AI",
-            description: "Supervised agents that act across workflows",
-            icon: Bot,
-          },
-        ],
-      },
-      {
-        title: "Engineering Foundations",
-        columns: 2,
-        items: [
-          {
-            href: "/services/machine-learning",
-            label: "Machine Learning",
-            description: "Production models that adapt as data changes",
-            icon: Cpu,
-          },
-          {
-            href: "/services/computer-vision",
-            label: "Computer Vision",
-            description: "Automated inspection and visual analysis",
-            icon: Eye,
-          },
-          {
-            href: "/services/cloud",
-            label: "Cloud",
-            description: "Secure, resilient infrastructure that scales",
-            icon: Cloud,
-          },
-          {
-            href: "/services/data-science-analytics",
-            label: "Data Science and Analytics",
-            description: "Data foundations your teams can rely on",
-            icon: Database,
-          },
-          {
-            href: "/services/cybersecurity",
-            label: "Cybersecurity",
-            description: "Security designed in from the first decision",
-            icon: ShieldCheck,
-          },
-          {
-            href: "/services/iot",
-            label: "IoT",
-            description: "Connected devices with data you can use",
-            icon: Wifi,
-          },
-        ],
-      },
-    ],
+    sections: SERVICE_SECTIONS,
   },
   {
     href: "/technology",
@@ -180,73 +135,7 @@ const NAV_LINKS: NavLink[] = [
     label: "Our Work",
     allLabel: "View all projects",
     note: "Have a project in mind? We reply within 24 hours.",
-    sections: [
-      {
-        title: "AI Solutions",
-        items: [
-          {
-            href: "/our-work/custom-llm-chatbots",
-            label: "Custom LLM & Chatbots",
-            description: "Private conversational AI on your own data",
-            icon: Bot,
-          },
-          {
-            href: "/our-work/fine-tuning-rag",
-            label: "Fine-Tuning & RAG",
-            description: "Tuned open-source models with vector search",
-            icon: BrainCircuit,
-          },
-          {
-            href: "/our-work/voice-ai-agent",
-            label: "Voice AI Agent",
-            description: "Real-time voice and audio translation",
-            icon: Zap,
-          },
-        ],
-      },
-      {
-        title: "Featured Projects",
-        columns: 2,
-        items: [
-          {
-            href: "/our-work/enterprise-erp-crm-suite",
-            label: "Enterprise ERP & CRM Suite",
-            description: "Odoo 18 with accounting, inventory and sales",
-            icon: Layers,
-          },
-          {
-            href: "/our-work/fintech-trading-platform",
-            label: "Next-Gen Fintech Trading Platform",
-            description: "Real-time web trading dashboard",
-            icon: TrendingUp,
-          },
-          {
-            href: "/our-work/smart-logistics-fleet-tracker",
-            label: "Smart Logistics & Fleet Tracker",
-            description: "Mobile app for GPS fleet tracking and dispatch",
-            icon: Truck,
-          },
-          {
-            href: "/our-work/ai-healthcare-diagnostics-portal",
-            label: "AI Healthcare Diagnostics Portal",
-            description: "HIPAA-compliant AI diagnostics platform",
-            icon: Activity,
-          },
-          {
-            href: "/our-work/omnichannel-ecommerce-platform",
-            label: "Omnichannel E-Commerce Platform",
-            description: "Headless storefront with custom payments",
-            icon: ShoppingCart,
-          },
-          {
-            href: "/our-work/supply-chain-order-management",
-            label: "Supply Chain & Order Management",
-            description: "Odoo module for purchase orders and stock",
-            icon: Package,
-          },
-        ],
-      },
-    ],
+    sections: WORK_SECTIONS,
   },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },

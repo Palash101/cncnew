@@ -210,88 +210,97 @@ function DefenseLayers() {
       aria-hidden
       className="relative mx-auto aspect-square w-full max-w-[25rem] select-none lg:mr-0"
     >
-      <svg
-        viewBox="0 0 420 420"
-        className="absolute inset-0 h-full w-full overflow-visible"
-      >
-        {LAYERS.map((layer, i) => {
-          const size = 420 - layer.inset * 2;
-          return (
-            <motion.g
-              key={layer.label}
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.3 + i * 0.15 }}
-            >
-              <rect
-                x={layer.inset}
-                y={layer.inset}
-                width={size}
-                height={size}
-                rx={64 - i * 12}
-                className={cn(
-                  "fill-sky-300/[0.04]",
-                  i === 0 ? "stroke-sky-300/35" : "stroke-sky-300/55",
-                )}
-                strokeWidth={i === 0 ? 1.5 : 1.25}
-                strokeDasharray={layer.dash}
-              />
-              {/* Label tab on the top edge */}
-              <rect
-                x={layer.inset + 28}
-                y={layer.inset - 11}
-                width={Math.round(layer.label.length * 7.4 + 22)}
-                height="22"
-                rx="11"
-                className="fill-c-night stroke-sky-300/40"
-              />
-              <text
-                x={layer.inset + 39}
-                y={layer.inset + 4}
-                className="fill-sky-100 font-mono text-[11px] tracking-wide uppercase"
-              >
-                {layer.label}
-              </text>
-            </motion.g>
-          );
-        })}
-
-        {/* An attempt from outside, stopped at the network layer */}
-        <motion.g
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
+      {/* Drawing area, a square inset from the box: the label tabs stick out above the rings and
+          the stopped attempt sits past their right edge, so both need room inside the box.
+          The rings and "Your data" share this area, so they stay lined up. */}
+      <div className="absolute top-[4%] right-[8%] bottom-[4%] left-0">
+        <svg
+          viewBox="0 0 420 420"
+          className="absolute inset-0 h-full w-full overflow-visible"
         >
-          <path
-            d="M408 120 H446"
-            className="stroke-rose-300/70"
-            strokeWidth="1.5"
-            strokeDasharray="3 4"
-          />
-          <path
-            d="M415 113 L401 127 M401 113 L415 127"
-            className="stroke-rose-300"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </motion.g>
-      </svg>
+          {LAYERS.map((layer, i) => {
+            const size = 420 - layer.inset * 2;
+            return (
+              <motion.g
+                key={layer.label}
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.8,
+                  ease: EASE,
+                  delay: 0.3 + i * 0.15,
+                }}
+              >
+                <rect
+                  x={layer.inset}
+                  y={layer.inset}
+                  width={size}
+                  height={size}
+                  rx={64 - i * 12}
+                  className={cn(
+                    "fill-sky-300/[0.04]",
+                    i === 0 ? "stroke-sky-300/35" : "stroke-sky-300/55",
+                  )}
+                  strokeWidth={i === 0 ? 1.5 : 1.25}
+                  strokeDasharray={layer.dash}
+                />
+                {/* Label tab on the top edge */}
+                <rect
+                  x={layer.inset + 28}
+                  y={layer.inset - 11}
+                  width={Math.round(layer.label.length * 7.4 + 22)}
+                  height="22"
+                  rx="11"
+                  className="fill-c-night stroke-sky-300/40"
+                />
+                <text
+                  x={layer.inset + 39}
+                  y={layer.inset + 4}
+                  className="fill-sky-100 font-mono text-[11px] tracking-wide uppercase"
+                >
+                  {layer.label}
+                </text>
+              </motion.g>
+            );
+          })}
 
-      {/* Your data, at the centre */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.7, ease: EASE, delay: 0.85 }}
-        className="absolute inset-[37%] flex flex-col items-center justify-center rounded-3xl border border-c-highlight/60 bg-[linear-gradient(150deg,var(--c-deep-600),var(--c-ink))] shadow-[0_0_0_6px_color-mix(in_srgb,var(--c-highlight)_10%,transparent),0_20px_50px_-15px_color-mix(in_srgb,var(--c-glow)_70%,transparent)]"
-      >
-        <LockKeyhole
-          className="h-[32%] w-[32%] text-c-highlight"
-          strokeWidth={1.6}
-        />
-        <span className="mt-[8%] font-mono text-[10px] tracking-[0.18em] text-sky-100 uppercase sm:text-[11px]">
-          Your data
-        </span>
-      </motion.div>
+          {/* An attempt from outside, stopped at the network layer */}
+          <motion.g
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
+          >
+            <path
+              d="M408 120 H446"
+              className="stroke-rose-300/70"
+              strokeWidth="1.5"
+              strokeDasharray="3 4"
+            />
+            <path
+              d="M415 113 L401 127 M401 113 L415 127"
+              className="stroke-rose-300"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </motion.g>
+        </svg>
+
+        {/* Your data, at the centre */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: EASE, delay: 0.85 }}
+          className="absolute inset-[37%] flex flex-col items-center justify-center rounded-3xl border border-c-highlight/60 bg-[linear-gradient(150deg,var(--c-deep-600),var(--c-ink))] shadow-[0_0_0_6px_color-mix(in_srgb,var(--c-highlight)_10%,transparent),0_20px_50px_-15px_color-mix(in_srgb,var(--c-glow)_70%,transparent)]"
+        >
+          <LockKeyhole
+            className="h-[32%] w-[32%] text-c-highlight"
+            strokeWidth={1.6}
+          />
+          <span className="mt-[8%] font-mono text-[10px] tracking-[0.18em] text-sky-100 uppercase sm:text-[11px]">
+            Your data
+          </span>
+        </motion.div>
+      </div>
     </div>
   );
 }
