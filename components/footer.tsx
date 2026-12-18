@@ -4,7 +4,15 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUp, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUp,
+  ChevronDown,
+  Mail,
+  Phone,
+  Send,
+  Sparkles,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { WORK_INDEX } from "@/components/our-work/shared";
@@ -14,11 +22,8 @@ import {
   Container,
   Highlight,
   TopHairline,
-  descriptionClass,
-  headingClass,
   monoLabel,
   reveal,
-  revealHeading,
 } from "@/components/ui/section";
 import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/inquiry";
 import { cn } from "@/lib/utils";
@@ -49,8 +54,18 @@ const LEGAL = ["Privacy Policy", "Terms of Service", "Security Governance"];
 
 // Same email and phone as the contact page and quote popup
 const DIRECT_LINES = [
-  { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
-  { label: "Call", value: CONTACT_PHONE.label, href: CONTACT_PHONE.href },
+  {
+    icon: Mail,
+    label: "Email us",
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
+  },
+  {
+    icon: Phone,
+    label: "Call us",
+    value: CONTACT_PHONE.label,
+    href: CONTACT_PHONE.href,
+  },
 ];
 
 const SOCIALS = [
@@ -239,111 +254,112 @@ export default function Footer() {
         <div className="absolute -right-48 bottom-[-14rem] h-[28rem] w-[36rem] rounded-[50%] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-highlight)_9%,transparent),transparent)]" />
       </div>
 
-      {/* ───────── A. Start a project ───────── */}
       {showCta && (
-        <div id="contact" className="scroll-mt-16">
-          <Container className="pt-16 pb-6 sm:pt-24 sm:pb-8">
-            {/* The call to action sits on its own lit panel, set apart from the index below */}
-            <motion.div
-              {...reveal(0)}
-              className="relative isolate overflow-hidden rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,color-mix(in_srgb,var(--c-panel)_80%,transparent)_0%,color-mix(in_srgb,var(--c-ink)_55%,transparent)_100%)] px-6 py-12 shadow-[0_40px_120px_-40px_rgba(2,6,23,0.9)] sm:px-12 sm:py-16 lg:px-16 lg:py-20"
-            >
-              {/* Still light: a beam falling from the top edge, and a bright seam along it */}
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10"
+        <>
+          {/* ───────── A. Call to action ───────── */}
+          <div id="contact" className="scroll-mt-16">
+            <Container className="py-16 sm:py-20">
+              <motion.div
+                {...reveal(0)}
+                className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16"
               >
-                <div className="absolute -top-24 left-[12%] h-80 w-[min(40rem,90%)] bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--c-highlight)_24%,transparent),transparent_68%)]" />
-                <div className="absolute inset-x-[8%] top-0 h-px bg-gradient-to-r from-transparent via-c-highlight/70 to-transparent" />
-                <div className="absolute -right-32 -bottom-40 h-96 w-96 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--c-brand)_35%,transparent),transparent)]" />
-              </div>
-
-              <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-20">
                 <div>
-                  <motion.p
-                    {...reveal(0)}
-                    className={cn(monoLabel, "text-sky-300/90 uppercase")}
-                  >
-                    Start a project
-                  </motion.p>
-                  <motion.h2
-                    {...revealHeading(1)}
-                    className={cn(headingClass("dark"), "mt-5")}
-                  >
-                    Have Something to Build? <br className="hidden sm:block" />
-                    <Highlight>Let&apos;s Talk It Through</Highlight>
-                  </motion.h2>
-                  <motion.p
-                    {...reveal(2)}
-                    className={cn(descriptionClass("dark"), "mt-5 max-w-lg")}
-                  >
-                    Share your requirements and our lead technical architects
-                    will get back to you within 24 hours.
-                  </motion.p>
+                  <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-sky-300 uppercase">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Ready to Start Your Next Project?
+                  </p>
+                  <h3 className="mt-5 text-[2.1rem] leading-[1.06] font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.25rem]">
+                    Let&apos;s Build Something{" "}
+                    <br className="hidden sm:block" />
+                    <Highlight>Extraordinary Together</Highlight>
+                  </h3>
+                  <p className="mt-5 max-w-lg text-base leading-7 text-slate-400">
+                    Work with our engineers to launch custom AI models,
+                    enterprise ERP platforms and high-performance web
+                    applications.
+                  </p>
                 </div>
 
-                <motion.div {...reveal(3)}>
+                <div className="w-full lg:justify-self-end">
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();
                       openQuoteModal();
                     }}
+                    className="flex w-full flex-col gap-2 rounded-2xl border border-white/12 bg-white/[0.04] p-2 transition-[border-color,box-shadow] duration-300 focus-within:border-sky-400/60 focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--c-highlight)_16%,transparent)] sm:flex-row"
                   >
-                    <label
-                      htmlFor="footer-email"
-                      className={cn(monoLabel, "text-slate-400 uppercase")}
-                    >
-                      Work email
-                    </label>
-                    {/* A single ruled line rather than a boxed field; the rule lights up while typing */}
-                    <div className="mt-2 flex items-center gap-3 border-b border-white/20 pb-3 transition-colors duration-300 focus-within:border-c-highlight">
+                    <div className="relative w-full sm:flex-1">
+                      <Mail className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
                       <input
-                        id="footer-email"
                         type="email"
-                        placeholder="you@company.com"
-                        className="h-12 min-w-0 flex-1 bg-transparent text-lg text-white placeholder-slate-500 focus:outline-none"
+                        placeholder="Your work email"
+                        aria-label="Work email address"
+                        className="h-13 w-full rounded-xl bg-transparent pr-4 pl-11 text-[15px] text-white placeholder-slate-400 focus:outline-none"
                       />
-                      <button
-                        type="submit"
-                        className="group/go inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-c-ink transition-colors duration-300 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 sm:text-[15px]"
-                      >
-                        Get Started
-                        <ArrowRight
-                          aria-hidden
-                          className="h-4 w-4 transition-transform duration-300 group-hover/go:translate-x-0.5 motion-reduce:transition-none"
-                        />
-                      </button>
                     </div>
+                    <button
+                      type="submit"
+                      className="group inline-flex h-13 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-white px-7 text-[15px] font-semibold text-c-ink transition-colors duration-300 hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Get Started
+                      <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                    </button>
                   </form>
-
-                  {/* Or skip the form entirely */}
-                  <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-6">
-                    {DIRECT_LINES.map((line) => (
-                      <div key={line.label}>
-                        <dt
-                          className={cn(monoLabel, "text-slate-400 uppercase")}
+                  <p className="mt-3 flex items-center gap-2 pl-1 text-[13px] text-slate-400">
+                    <span
+                      aria-hidden
+                      className="h-1.5 w-1.5 rounded-full bg-emerald-400/80"
+                    />
+                    We reply within 24 hours.
+                  </p>
+                  {/* Email and phone, each with its icon; the tile lights up with the link on hover */}
+                  <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[0.08] pt-6">
+                    {DIRECT_LINES.map(({ icon: Icon, label, value, href }) => (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          className={cn(
+                            "group/contact flex items-center gap-3",
+                            linkHover,
+                          )}
                         >
-                          {line.label}
-                        </dt>
-                        <dd className="mt-1.5">
-                          <a
-                            href={line.href}
-                            className={cn(
-                              "text-[15px] font-semibold whitespace-nowrap",
-                              linkHover,
-                            )}
-                          >
-                            {line.value}
-                          </a>
-                        </dd>
-                      </div>
+                          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-sky-300 transition-[border-color,background-color,box-shadow] duration-300 group-hover/contact:border-sky-300/50 group-hover/contact:bg-sky-400/10 group-hover/contact:shadow-[0_0_16px_-2px_color-mix(in_srgb,var(--c-highlight)_55%,transparent)]">
+                            <Icon
+                              aria-hidden
+                              className="h-4 w-4"
+                              strokeWidth={1.75}
+                            />
+                          </span>
+                          <span className="flex flex-col">
+                            <span
+                              className={cn(
+                                monoLabel,
+                                "text-[11px] text-slate-400 uppercase [text-shadow:none]",
+                              )}
+                            >
+                              {label}
+                            </span>
+                            <span className="text-[15px] font-semibold whitespace-nowrap">
+                              {value}
+                            </span>
+                          </span>
+                        </a>
+                      </li>
                     ))}
-                  </dl>
-                </motion.div>
-              </div>
-            </motion.div>
+                  </ul>
+                </div>
+              </motion.div>
+            </Container>
+          </div>
+
+          {/* Soft divider between the call to action and the company content */}
+          <Container>
+            <div
+              aria-hidden
+              className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
+            />
           </Container>
-        </div>
+        </>
       )}
 
       {/* ───────── B. Studio and site index ───────── */}
@@ -463,20 +479,6 @@ export default function Footer() {
           </button>
         </div>
       </Container>
-
-      {/* ───────── D. Signature ───────── */}
-      {/* The name set large and fading into the bottom edge; decoration only */}
-      <div
-        aria-hidden
-        className="pointer-events-none overflow-hidden select-none"
-      >
-        <motion.p
-          {...reveal(0)}
-          className="-mb-[0.2em] bg-[linear-gradient(180deg,rgba(255,255,255,0.17)_0%,rgba(255,255,255,0.05)_55%,transparent_92%)] bg-clip-text text-center text-[clamp(3.5rem,12.5vw,12rem)] leading-[0.9] font-semibold tracking-[-0.055em] whitespace-nowrap text-transparent"
-        >
-          Craft &amp; Code
-        </motion.p>
-      </div>
     </footer>
   );
 }
