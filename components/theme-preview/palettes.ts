@@ -3,9 +3,10 @@
 export type Palette = { id: string; name: string; base: string; primary: string; accent: string };
 
 /** The site's own colours. Selecting it removes every override. */
-export const ORIGINAL: Palette = { id: "original", name: "Ocean Blue (current)", base: "#0b1739", primary: "#1673b8", accent: "#3cc8f5" };
+export const ORIGINAL: Palette = { id: "original", name: "Ocean Blue", base: "#0b1739", primary: "#1673b8", accent: "#3cc8f5" };
 
 export const PALETTES: Palette[] = [
+  { id: "charcoal-electric", name: "Charcoal & Electric Blue", base: "#181a20", primary: "#2463eb", accent: "#5caaff" },
   ORIGINAL,
   { id: "navy-gold", name: "Navy & Gold", base: "#0b1a3d", primary: "#1f5fae", accent: "#f2b632" },
   { id: "emerald", name: "Emerald", base: "#05291f", primary: "#0d7d5a", accent: "#35dba0" },
@@ -15,9 +16,10 @@ export const PALETTES: Palette[] = [
   { id: "graphite-orange", name: "Graphite & Orange", base: "#1c1a19", primary: "#c0541a", accent: "#ffa64a" },
   { id: "burgundy-rose", name: "Burgundy & Rose", base: "#2c0d1e", primary: "#b1305f", accent: "#ff9bb3" },
   { id: "midnight-mint", name: "Midnight & Mint", base: "#0c1b3b", primary: "#147f8c", accent: "#56ecbb" },
-  { id: "charcoal-electric", name: "Charcoal & Electric Blue", base: "#181a20", primary: "#2463eb", accent: "#5caaff" },
   { id: "forest-amber", name: "Forest & Amber", base: "#13281b", primary: "#3a7c40", accent: "#f0bf4c" },
 ];
+
+export const DEFAULT_PALETTE = PALETTES.find((palette) => palette.id === "charcoal-electric")!;
 
 export const CUSTOM_ID = "custom";
 export const STORAGE_KEY = "cnc-theme-preview";

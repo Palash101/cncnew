@@ -2,7 +2,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CUSTOM_ID, ENABLED_KEY, ORIGINAL, PALETTES, STORAGE_KEY, paletteVars, type Palette } from "./palettes";
+import { CUSTOM_ID, DEFAULT_PALETTE, ENABLED_KEY, ORIGINAL, PALETTES, STORAGE_KEY, paletteVars, type Palette } from "./palettes";
 
 const EVENT = "cnc-theme-preview";
 
@@ -31,7 +31,7 @@ let snapshot: Palette | null = null;
 
 function readPalette(): Palette {
   if (snapshot) return snapshot;
-  snapshot = ORIGINAL;
+  snapshot = DEFAULT_PALETTE;
   if (document.documentElement.dataset.palette) {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null")?.palette as Palette | undefined;
@@ -49,7 +49,7 @@ const subscribe = (callback: () => void) => {
   return () => window.removeEventListener(EVENT, callback);
 };
 
-export const usePalette = () => useSyncExternalStore(subscribe, readPalette, () => ORIGINAL);
+export const usePalette = () => useSyncExternalStore(subscribe, readPalette, () => DEFAULT_PALETTE);
 
 /* ── is the panel switched on? (always in development, via ?colors in production) ── */
 
